@@ -152,20 +152,18 @@ changes usually need only a runtime rebuild. The runtime checks only `SNX_ABI`. 
 `SNX_ABI`, an older module still loads and runs the old code. A bump of `SNX_ABI` makes the runtime refuse every
 module from before the bump.
 
-A recompile of a large game takes several minutes. A successful recompile removes its temporary objects. `--keep-ir`
-keeps the generated code (LLVM IR) in `<outdir>/<id>/<id>_build/` for inspection.
+A recompile of a large game takes several minutes. A successful recompile removes its temporary objects.
 
 ```bash
 build/scarletnx -r work/<Game>             # runtime and game module, both with Clang, into games/<id>/
 ```
 
-`scarletnx -r` uses the LLVM backend, which is the only backend. The backend does not keep its objects in a cache.
-Each recompile builds every unit again.
+`scarletnx -r` uses the native back end of the host (x64 on x86-64, arm64 on Apple silicon and Windows on Arm). The
+x64 back end keeps a linked unit in a cache (`library.c`, the module cache).
 
 `llvm_qemu_differential` checks against `qemu-aarch64` a change to the profile of the decoder
-(`src/common/cpu/aarch64/decode/a64.profile`) or to an emitter. The emitters are
-`src/common/cpu/recompiler/llvm/ir_int.c`, `ir_ldst.c`, `ir_fpu.c` and `ir_vec*.c`, which the project ported from
-QEMU. Run it with `ctest -R llvm_qemu_differential`. The `--sweep` option of the binary takes more words and states.
+(`src/common/cpu/aarch64/decode/a64.profile`) or to an emitter. The emitters are the native back ends' (x64: `src/common/cpu/recompiler/x64/`,
+`mach/mach_codegen.inc`), ported from QEMU. Run it with `ctest -R llvm_qemu_differential`. The `--sweep` option of the binary takes more words and states.
 A difference that is not in `tests/llvm_qemu_expected.txt` makes the test fail. A listed difference that no longer
 occurs also makes it fail.
 

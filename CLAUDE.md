@@ -111,8 +111,9 @@ rules that sessions get wrong, and it points to the skills that hold the procedu
 | Summarize a log (also the log of a player), or the game reports on GitHub | `build/scarletnx --scan-log LOG [--format markdown]` / `scripts/game-reports.py index [--title-id ID]`. The `scarletnx` MCP server (`build/scarletnx --mcp`, `.mcp.json`) has both, and the code of the game. Its GDB tools (`mcp_gdb.c`) debug a game that starts with `-S` or `-s`. |
 | Run the tests | `ctest --test-dir build` (`-R swipc` for the IPC generator) |
 
-Clang is the only compiler. The configure step stops on any other compiler. The recompiler builds game code with LLVM,
-its only backend, and the build must have LLVM. The third-party libraries are CPM packages, with their versions in
+Clang is the only compiler. The configure step stops on any other compiler. The recompiler has a native back end for
+each host (x64, arm64, rv64, ppc64, mips64, la64, s390x: `src/common/cpu/recompiler/`; LLVM went on 2026-11-26). The
+build needs LLVM's tools (llvm-ar, llvm-objdump) for its tests only. The third-party libraries are CPM packages, with their versions in
 `cmake/dependencies.cmake`. The build downloads them one time into `.cache/cpm`, and builds them in the same tree as
 the runtime.
 

@@ -220,11 +220,11 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # A tag v* (or a run by hand with "release"), after the build: a release of this fork with the zip and its SHA-256
+  # Every successful push (and tags/manual runs) publishes a release of this fork with the zip and its SHA-256.
   release:
     name: Release
     needs: windows-x86_64
-    if: success() && (startsWith(github.ref, 'refs/tags/v') || inputs.release == true)
+    if: success() && (github.event_name == 'push' || startsWith(github.ref, 'refs/tags/v') || inputs.release == true)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

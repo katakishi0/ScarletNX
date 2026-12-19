@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+#
+# SceSharedFb is a shell-owned framebuffer service. ScarletNX does not expose the Vita shell's
+# shared framebuffer, so these handlers report the documented AppMgr parameter error rather than
+# returning zero and making a title dereference an invalid framebuffer.
+family sharedfb
+[0xb358e1b6] hook _sceSharedFbOpen(i32 a1, i32 sysver) -> u32 = vita_sharedfb_open
+[0x72067c6b] hook sceSharedFbBegin(u32 shared_fb_id, addr info) -> u32 = vita_sharedfb_begin
+[0xfc5a62b6] hook sceSharedFbEnd(u32 shared_fb_id) -> u32 = vita_sharedfb_end
+[0x819954fb] hook sceSharedFbGetInfo(u32 shared_fb_id, addr info) -> u32 = vita_sharedfb_get_info

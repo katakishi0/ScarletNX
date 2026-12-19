@@ -12,7 +12,7 @@ and the game used that 0 as a pointer.
 | Field | Value |
 | --- | --- |
 | Build | `ScarletNX main c205775, committed 2026-12-06 (clang 23.1.6, Windows x86_64)` |
-| System | Positivo notebook, Intel Celeron N5100 (8 threads, no AVX2), 8 GB RAM, Windows 10 Pro Education 22H2 x86-64 (the player's report). The `system:` line is not in the run log. |
+| System | Positivo notebook, Intel Celeron N5100 (8 threads), 8 GB RAM, Windows 10 Pro Education 22H2 x86-64 (the player's report). The `system:` line is not in the run log. |
 | GPU and driver | The N5100's UHD Graphics, `Intel(R) HD Graphics Gen11, driver Intel Corporation Intel driver, Vulkan 1.3`, from the run of 2026-12-18. The earlier nightly (`5172f62`, 2026-12-02) ended with a gpu-lost error on the same GPU. |
 
 ## Main error

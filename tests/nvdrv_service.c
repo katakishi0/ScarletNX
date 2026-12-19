@@ -889,6 +889,14 @@ u64 mem_mapped_run(u64 addr, u64 size) {
     if (!freed_size || addr + size <= freed || addr >= freed + freed_size) return size;
     return addr < freed ? freed - addr : 0;
 }
+/* no guest memory is unmapped in the test (mem.c): the run cache's generation never moves */
+u64 mem_unmap_gen(void) { return 0; }
+/* mem.c's mem_mapped_run_max: a run that holds min_size at least min_size long, else as far as it goes */
+u64 mem_mapped_run_max(u64 addr, u64 min_size, u64 max_size) {
+    if (min_size > max_size) min_size = max_size;
+    const u64 r = mem_mapped_run(addr, min_size);
+    return r < min_size ? r : mem_mapped_run(addr, max_size);
+}
 /* a page the guest freed after the GPU mapped it ends a run there and translates to none, as one with no entry */
 static void test_gmmu_freed(void) {
     const u64 g = 0x7100000000ull;

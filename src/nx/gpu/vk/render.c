@@ -5112,7 +5112,7 @@ static int cb_kept(CbEntry* e, u64 a, u32 sz, int adds, u32 epoch) {
    8,200 of its 21,800 lookups a present */
 enum { VIN_BITS = 13 };
 static CbEntry g_vin[RC_SLOTS][1u << VIN_BITS];
-static alignas(64) _Atomic u64 g_vin_n[RC_SLOTS][8];
+alignas(64) static _Atomic u64 g_vin_n[RC_SLOTS][8];
 static u64 g_vin_read[2]; /* the sums the last statistics read */
 static void vin_count(u32 k) { /* only this thread writes its row */
     _Atomic u64* c = &g_vin_n[t_rc][k];
@@ -12005,7 +12005,7 @@ static struct {
     DrawKey key;
 } g_cont_find;
 static u64 g_vk_finds_reused; /* the full setups that took it, for the stats line */
-static alignas(16) u8 g_cont_shadow_block[SH_DRAW_BYTES_BASES];
+alignas(16) static u8 g_cont_shadow_block[SH_DRAW_BYTES_BASES];
 #define CONT_HIST_BITS 10
 #define CONT_HIST_WAYS 4
 #define CONT_HIST_N    ((1u << CONT_HIST_BITS) * CONT_HIST_WAYS)

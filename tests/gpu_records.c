@@ -43,7 +43,7 @@ int gmem_write_now(u64 gva, const void* src, u64 size) { return (void)gva, (void
 int gmem_write_cb_now(u64 gva, const void* src, u64 size) { return (void)gva, (void)src, (int)size; }
 /* gpu.c's hook (gpu.h): no folded uploads; and maxwell/engines.c's render state count (renderer.h): none here */
 int (*g_gpu_cb_write)(u32 n, const u64* gva, const u8* const* src, const u64* size, int after);
-u32 g_gpu_render_used;
+u32 g_gpu_render_used = 1; /* one render enable, the stub's: the renderer asks gpu_render_state, as engines.c makes it */
 /* a joined run of constant buffer uploads (gpu_queue.c): each upload in its order, as alone */
 int gmem_write_cb_run(u32 n, const u64* gva, const u8* const* src, const u64* size, u64 lo, u64 hi, int whole) {
     (void)lo, (void)hi, (void)whole;

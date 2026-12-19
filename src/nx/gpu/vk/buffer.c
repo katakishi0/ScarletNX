@@ -161,7 +161,7 @@ static void drop_ocopy(Vb* e) {
     e->osig = 0;
 }
 /* the own buffers dropped and the entries freed, each an end of the tokens that name them (vk_buf_own_drops) */
-static alignas(64) _Atomic u64 g_own_drops;
+alignas(64) static _Atomic u64 g_own_drops;
 static void own_dropped(void) {
     atomic_store_explicit(&g_own_drops, atomic_load_explicit(&g_own_drops, memory_order_relaxed) + 1,
                           memory_order_release);

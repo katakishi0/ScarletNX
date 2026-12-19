@@ -90,6 +90,8 @@ _Atomic int g_gpu_releases;
 u8* g_mem;
 OwnState g_own;
 PendPages g_pend_any;
+/* pending_pages.c's GPU results (gpu/vk/buffer.c names it): counted in g_pend_any, as pending_pages.c has it */
+PendPages g_pend_blk = {.also = &g_pend_any};
 Settings g_settings;
 ShCaps g_spirv_translate;
 VkState g_vk;

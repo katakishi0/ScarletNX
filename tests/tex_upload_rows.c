@@ -724,6 +724,8 @@ const char* vk_astc_kind_name(int outcome) {
     (void)outcome;
     return "?";
 }
+/* surface.c's write generation of the textures (render.c reads it): none changes here */
+u64 g_vk_tex_wgen_gen;
 u32 vk_surf_gen(void) {
     static u32 gen;
     return ++gen;

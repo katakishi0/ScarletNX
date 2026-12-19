@@ -204,6 +204,7 @@ u64 gmmu_changes(void) { return 0; }
 u64 own_adds(void) { return 0; }
 u64 vk_uma_writes(void) { return 0; }
 int vk_uma_pending(u64 gva, u64 len) { return (void)gva, (void)len, 0; }
+int vk_uma_pending_cpu(u64 cpu, u64 len) { return (void)cpu, (void)len, 0; } /* nothing pending (uma.c) */
 void vk_buf_land_deferred(void) {}
 VkCommandBuffer vk_cmd_upload(int gpu) { return (void)gpu, VK_NULL_HANDLE; }
 void vk_gmmu_log(double presents) { (void)presents; }

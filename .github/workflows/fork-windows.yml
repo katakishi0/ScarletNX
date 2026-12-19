@@ -13,9 +13,14 @@ name: Fork Windows x64
 on:
   push:
     branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
     inputs:
+      release:
+        description: 'Publish a release with this build'
+        type: boolean
+        default: false
       tests:
         description: 'Build and run the tests (ctest)'
         type: boolean
@@ -41,6 +46,8 @@ jobs:
     name: Windows x86-64 (Clang + LLVM)
     runs-on: windows-2025
     timeout-minutes: 120
+    outputs:
+      short: ${{ steps.commit.outputs.short }}
     defaults:
       run:
         shell: msys2 {0}
@@ -202,3 +209,64 @@ jobs:
           path: tests.xml
           retention-days: 7
           if-no-files-found: ignore
+
+  # A tag v* (or a run by hand with "release"), after the build: a release of this fork with the zip and its SHA-256
+  release:
+    name: Release
+    needs: windows-x86_64
+    if: success() && (startsWith(github.ref, 'refs/tags/v') || inputs.release == true)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: ScarletNX-windows-x86_64-${{ needs.windows-x86_64.outputs.short }}
+          path: dist
+      - name: Name the release
+        id: name
+        shell: bash
+        run: |
+          set -euo pipefail
+          short="${{ needs.windows-x86_64.outputs.short }}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag="${GITHUB_REF#refs/tags/}"
+          else
+            tag="v-fork-$(date -u +%Y%m%d)-$short"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ steps.name.outputs.tag }}"
+          short="${{ needs.windows-x86_64.outputs.short }}"
+          sum=$(cut -d' ' -f1 dist/*.zip.sha256)
+          cat > notes.md <<EOF
+          ScarletNX, Windows x86-64 (Clang and LLVM, MSYS2 CLANG64), from commit $short of branch ${{ github.ref_name }}.
+
+          | File | SHA-256 |
+          | --- | --- |
+          | ScarletNX-windows-x86_64-$short.zip | $sum |
+
+          How to use:
+          1. Download ScarletNX-windows-x86_64-$short.zip and check it with the .sha256 file.
+          2. Unzip it. Do not move scarletnx.exe out of its bin folder. The DLLs beside it are part of it.
+          3. Start scarletnx.exe. The launcher opens. Install your keys, then load your game.
+          4. If a game fails, send the log: %APPDATA%\scarletnx\state\last-run.log, last-recompile.log and the game's
+             log in %APPDATA%\scarletnx\recompiled\<id>\.
+
+          This is a build of a fork, made by GitHub Actions. Games need a Vulkan 1.3 driver (or 1.2 with the
+          extensions of 1.3). On an Intel GPU, install the driver from the Intel site.
+          EOF
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$tag" dist/*.zip dist/*.zip.sha256 --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+          else
+            gh release create "$tag" dist/*.zip dist/*.zip.sha256 --repo "$GITHUB_REPOSITORY" \
+              --target "${GITHUB_SHA}" --title "ScarletNX Windows x86-64 $short" --notes-file notes.md
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"

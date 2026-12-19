@@ -2544,11 +2544,11 @@ table g_vita_debug_ini
 setting Vita import trace
     label Import trace
     key vita_hle_trace
-    int 0 2
+    int 0 3
     default 0
-    words Off|Missing|All
+    words Off|Missing|All|Inventory
     help 1 = logs each call of an imported function the runtime doesn't implement, 2 = every call, with its
-    help thread, r0 to r3 and its result
+    help thread, r0 to r3 and its result, 3 = inventory of every imported NID at startup
 setting Vita run-time compile trace
     label Run-time compile trace
     key vita_jit_trace

@@ -11665,7 +11665,7 @@ static int kr_retex_handles(KeptResolve* r, const DsState* ds, const u32* h) {
     g_kr_retexed = 1;
     return 1;
 }
-static __attribute__((noinline)) int kr_retex_from_host(KeptResolve* r, const DsState* ds, const u8* host, u32 lo) {
+[[gnu::noinline]] static int kr_retex_from_host(KeptResolve* r, const DsState* ds, const u8* host, u32 lo) {
     const VkSh* s0 = r->p.sh.fs0;
     if (!s0 || !r->p.last || r->p.fk.predraw || r->p.fk.advanced_blend || !r->fvalid || r->ds != ds) return 0;
     u32 h[SH_MAXTEX];
@@ -15360,7 +15360,7 @@ static int cont_ftex(const DsState* ds) {
 }
 /* fused kr_retex + cont_ftex fast path when pool_map is active, no slot uses its own word, no feedback loop or
    draw_state_check is active, and every new fragment handle is TIC_COLD with a trivial FsKey */
-static __attribute__((noinline)) int kr_retex_tic_fast(KeptResolve* r, const DsState* ds, const struct ContState* cs,
+[[gnu::noinline]] static int kr_retex_tic_fast(KeptResolve* r, const DsState* ds, const struct ContState* cs,
                                                        const u8* host, u32 lo, const u32* pre_h, int only_changed) {
     const VkSh* const s0 = r->p.sh.fs0;
     const VkSh* const fs = cs->fs;
@@ -15675,7 +15675,7 @@ static int cont_surf_compat(const Surf* a, const Surf* b) {
     return a->w == b->w && a->h == b->h && a->sw == b->sw && a->sh == b->sh &&
            a->msaa == b->msaa && a->f.vk == b->f.vk && !a->predraw && !b->predraw;
 }
-static __attribute__((noinline)) int cont_hist_match(const DsState* ds, const DrawCall* dc, VkCommandBuffer cb,
+[[gnu::noinline]] static int cont_hist_match(const DsState* ds, const DrawCall* dc, VkCommandBuffer cb,
                                                      u32 epoch, u32* found_io, int* have_key_io, int do_find,
                                                      u32* m_out, u32* writes_out, int* need_begin_out,
                                                      Surf** out_rt, Surf** out_zt, u32* out_n) {
@@ -15983,7 +15983,7 @@ static __attribute__((noinline)) int cont_hist_match(const DsState* ds, const Dr
     }
     return -1;
 }
-static __attribute__((noinline)) int cont_rebound_activate(const DsState* ds, const DrawCall* dc,
+[[gnu::noinline]] static int cont_rebound_activate(const DsState* ds, const DrawCall* dc,
                                                            VkCommandBuffer* cb_io, u32 epoch, u32* found_io,
                                                            int* have_key_io, int do_find, u32* m_out, u32* writes_out,
                                                            int* need_begin_out) {
@@ -16027,7 +16027,7 @@ static __attribute__((noinline)) int cont_rebound_activate(const DsState* ds, co
     g_cont_hist_dirty = 0;
     return 1;
 }
-static __attribute__((noinline)) void cont_rebound_bind(VkCommandBuffer cb, const DsState* ds, const DrawCall* dc,
+[[gnu::noinline]] static void cont_rebound_bind(VkCommandBuffer cb, const DsState* ds, const DrawCall* dc,
                                                         const DrawKept* ke, const VkBuffer* vbuf,
                                                         const VkDeviceSize* voff, const VkDeviceSize* vsize,
                                                         int restart) {

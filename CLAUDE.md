@@ -112,8 +112,9 @@ rules that sessions get wrong, and it points to the skills that hold the procedu
 | Run the tests | `ctest --test-dir build` (`-R swipc` for the IPC generator) |
 
 Clang is the only compiler. The configure step stops on any other compiler. The recompiler has a native back end for
-each host (x64, arm64, rv64, ppc64, mips64, la64, s390x: `src/common/cpu/recompiler/`; LLVM went on 2026-11-26). The
-build needs LLVM's tools (llvm-ar, llvm-objdump) for its tests only. The third-party libraries are CPM packages, with their versions in
+each host (x64, arm64, rv64, ppc64, mips64, la64, s390x: `src/common/cpu/recompiler/`). LLVM went on 2026-11-26.
+
+The build needs LLVM's tools (llvm-ar, llvm-objdump) for its tests only. The third-party libraries are CPM packages, with their versions in
 `cmake/dependencies.cmake`. The build downloads them one time into `.cache/cpm`, and builds them in the same tree as
 the runtime.
 

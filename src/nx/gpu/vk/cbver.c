@@ -1259,7 +1259,7 @@ static void ring_list_add(VkCopyMemoryIndirectCommandKHR** l, u32* n, u32* cap, 
     }
     (*l)[(*n)++] = (VkCopyMemoryIndirectCommandKHR){src, dst, size};
 }
-static __attribute__((noinline)) void log_run_grow(u32 need_log, u64 need_bytes) {
+[[gnu::noinline]] static void log_run_grow(u32 need_log, u64 need_bytes) {
     if (g_vk_ring_nlog + need_log > g_ring.caplog) {
         u32 c = g_ring.caplog ? g_ring.caplog * 2 : 1024;
         while (c < g_vk_ring_nlog + need_log) c *= 2;

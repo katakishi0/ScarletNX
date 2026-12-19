@@ -262,6 +262,10 @@ jobs:
           | --- | --- |
           | ScarletNX-windows-x86_64-$short.zip | $sum |
 
+          This build has the Switch, PS Vita, Linux AArch64 (GNU ABI) and Android app drivers. The 3DS, GBA and DS
+          drivers are off: the build is smaller and faster. It also has the fix for a Vita game that crashed when a
+          thread asked for another thread's TLS address (_sceKernelGetThreadTLSAddr, 0xBACA6891).
+
           How to use:
           1. Download ScarletNX-windows-x86_64-$short.zip and check it with the .sha256 file.
           2. Unzip it. Do not move scarletnx.exe out of its bin folder. The DLLs beside it are part of it.

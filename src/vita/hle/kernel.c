@@ -132,6 +132,16 @@ uint32_t vita_kernel_get_tls_addr(VitaProcess* p, VitaThread* t, uint32_t key) {
     /* the slots are the first half of the thread's TLS area, the TLS register points at the second */
     return key < VITA_TLS_SIZE / 8 ? t->tls + key * 4 : 0;
 }
+/* _sceKernelGetThreadTLSAddr(thid, key), which libkernel calls for a thread other than the caller
+   (SceLibKernel_35D20E49 answers for thid 0 and the caller's own UID itself). It gives the address of the thread's
+   4-byte TLS slot, NULL for a key above 255 and for an unknown or deleted thread (henkaku wiki, SceLibKernel). One
+   game asks for another thread's slot as the thread is created, dereferences the NULL that the stub of a runtime
+   without this gave, and aborts at address 0 */
+uint32_t vita_kernel_get_thread_tls_addr(VitaProcess* p, VitaThread* t, uint32_t thid, int32_t key) {
+    VitaThread* target = thid ? vita_thread(p, thid) : t;
+    if (!target || (uint32_t)key > 255) return 0;
+    return target->tls + (uint32_t)key * 4;
+}
 uint32_t vita_kernel_exit_process(VitaProcess* p, VitaThread* t, int32_t exit_code) {
     (void)t;
     p->exited = true;

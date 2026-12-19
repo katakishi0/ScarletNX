@@ -21,6 +21,7 @@ family kernel
 [0xbd0139f2] hook sceKernelChangeThreadPriority(u32 uid, u32 priority) -> u32 = vita_kernel_change_thread_priority
 [0x84092fd0] hook sceKernelCheckThreadStack() -> u32 = vita_kernel_check_thread_stack
 [0xb295eb61] hook sceKernelGetTLSAddr(u32 key) -> u32 = vita_kernel_get_tls_addr
+[0xbaca6891] hook _sceKernelGetThreadTLSAddr(u32 thid, i32 key) -> u32 = vita_kernel_get_thread_tls_addr
 [0x7595d9aa] hook sceKernelExitProcess(i32 exit_code) -> u32 = vita_kernel_exit_process
 [0x9dcb4b7a] hook sceKernelGetProcessId() -> u32 = vita_kernel_get_process_id
 [0x2be3e066] hook sceKernelGetProcessParam() -> u32 = vita_kernel_get_process_param

@@ -5438,6 +5438,11 @@ if(TARGET snx_vita_program)
     add_test(NAME vita_state_gpu COMMAND snx-test-vita-state-gpu)
     set_tests_properties(vita_state_gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)
     # the window's Esc, asked twice, as SDL sends it: no device or window
+    # _sceKernelGetThreadTLSAddr (SceThreadmgr 0xBACA6891) of kernel.c, on a process the test makes
+    add_executable(snx-test-vita-hle-tls vita_hle_tls.c)
+    snx_test_target(snx-test-vita-hle-tls gnu23)
+    target_link_libraries(snx-test-vita-hle-tls PRIVATE snx_vita_program)
+    add_test(NAME vita_hle_tls COMMAND snx-test-vita-hle-tls)
     add_executable(snx-test-vita-quit-key vita_quit_key.c)
     snx_test_target(snx-test-vita-quit-key gnu23)
     target_link_libraries(snx-test-vita-quit-key PRIVATE snx_vita_program)

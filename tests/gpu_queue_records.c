@@ -48,6 +48,8 @@ int gpu_on_thread(void) { return on_thread; }
 /* the GPU thread's busy time, as the auto test gives it (gq_auto) */
 static u64 fake_busy;
 u64 gpu_thread_busy_ns(void) { return fake_busy; }
+/* gpu.c's hook (gpu.h): no folded constant buffer uploads, so each one is a record of its own */
+int (*g_gpu_cb_write)(u32 n, const u64* gva, const u8* const* src, const u64* size, int after);
 
 /* what ran, in its order: the kind (W write, C constant buffer upload, R release, T a release of the timestamp, I
    block linear upload), the address and a hash of the bytes */

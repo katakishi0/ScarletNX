@@ -104,6 +104,16 @@ void gq_read_wait(u64 gva, u64 size) { /* nothing queued */
     (void)size;
 }
 #endif
+/* what gpu.c and maxwell/engines.c give to gpu_queue.c and renderer.c (gpu.h g_gpu_cb_write, renderer.h
+   g_gpu_render_used), for a test that links those without gpu.c and engines.c: no folded constant buffer uploads, and
+   the renderer keeps no render state. A test that links gpu.c says SNX_TEST_GPU_QUEUE (the real gq_call), one that
+   links engines.c says SNX_TEST_RENDER_USED */
+#ifndef SNX_TEST_GPU_QUEUE
+int (*g_gpu_cb_write)(u32 n, const u64* gva, const u8* const* src, const u64* size, int after);
+#endif
+#ifndef SNX_TEST_RENDER_USED
+u32 g_gpu_render_used;
+#endif
 /* nvn_binds' translations at the bind (guest_pools.c): no pools and no mappings here */
 u32 gpu_map_gen(void) { return 1; }
 u64 gpu_pool_cpu(u64 gva, u64 len, u32* gen, int* how) {

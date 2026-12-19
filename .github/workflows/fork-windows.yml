@@ -8,6 +8,9 @@
 #
 # It runs on a push to any branch, on a pull request, and by hand (Actions > Fork Windows x64 > Run workflow).
 # The artifact is "ScarletNX-windows-x86_64-<commit>.zip" plus its ".sha256" file.
+#
+# The 3DS, GBA and DS drivers are off (SNX_BUILD_3DS, SNX_BUILD_AGB, SNX_BUILD_NDS = OFF): a smaller and faster
+# build. The Switch, Vita, GNU ABI (Linux AArch64) and Android app drivers stay.
 name: Fork Windows x64
 
 on:
@@ -118,6 +121,7 @@ jobs:
           set -euo pipefail
           export JAVA_HOME="${JAVA_HOME_21_X64:?the runner has no JDK 21 in JAVA_HOME_21_X64}"
           cmake --preset default -DSNX_LTO=${LTO} \
+            -DSNX_BUILD_3DS=OFF -DSNX_BUILD_AGB=OFF -DSNX_BUILD_NDS=OFF \
             -DSNX_FFMPEG_SH="$(cygpath -m /usr/bin/sh.exe)" \
             -DSNX_FFMPEG_MAKE="$(cygpath -m /usr/bin/make.exe)" \
             -DPERL_EXECUTABLE="$(cygpath -m /usr/bin/perl.exe)" \

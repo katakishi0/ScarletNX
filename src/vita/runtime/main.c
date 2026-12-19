@@ -258,6 +258,16 @@ static int play(const char* folder, const char* ini, bool recompile, double seco
     }
     printf("Module %s: %u imports, %u exports, module_start 0x%08x\n", image.name,
            (unsigned)image.import_count, (unsigned)image.export_count, (unsigned)image.module_start);
+    /* A full import inventory is useful when a recompiled module fails before it reaches every code path. Level 3
+       keeps the normal log compact while listing every library/NID/stub/SVC for offline HLE coverage work. */
+    if (g_settings.vita_import_trace > 2) {
+        printf("vita: import inventory (%u entries)\n", (unsigned)image.import_count);
+        for (uint32_t i = 0; i < image.import_count; ++i) {
+            const VitaImport* import = &image.imports[i];
+            printf("vita: import[%u] %s NID 0x%08" PRIx32 " stub 0x%08" PRIx32 " svc 0x%08" PRIx32 "\n", (unsigned)i,
+                   import->library, import->nid, import->stub, import->svc);
+        }
+    }
     /* An existing module that matches is played as it is, else it is compiled first: decided from its file, before it
        is loaded, which happens once */
     bool current = !recompile && vita_module_current(module, &image);

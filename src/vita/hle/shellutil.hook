@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+#
+# ShellUtil services are unavailable in a standalone title. These documented
+# synchronization/event calls are safe no-ops instead of unknown imports.
+family shellutil
+[0xe8ad11ec] hook sceShellUtilInitEvents() -> u32 = vita_misc_zero
+[0xa9537233] hook sceShellUtilLock() -> u32 = vita_misc_zero

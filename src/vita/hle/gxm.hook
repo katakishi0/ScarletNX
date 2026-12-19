@@ -5,6 +5,7 @@
 # gxm
 family gxm
 [0xb0f1e4ec] hook sceGxmInitialize(addr params) -> u32 = vita_gxm_initialize
+[0xa04f5fac] hook sceGxmVshInitialize(addr params) -> u32 = vita_gxm_initialize
 [0xb627de66] hook sceGxmTerminate() -> u32 = vita_gxm_terminate
 [0xe84ce5b4] hook sceGxmCreateContext(addr params, addr out) -> u32 = vita_gxm_create_context
 [0xeddc5fb2] hook sceGxmDestroyContext(u32 context) -> u32 = vita_gxm_destroy_context

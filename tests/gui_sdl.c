@@ -7435,7 +7435,7 @@ static char* ctr_settings(void) {
                       "3DS\tctr_model\tauto\ttext\t\t\tThe console the game runs on\tConsole\t"
                       "auto=Auto|old=Old 3DS|new=New 3DS\t\n"
                       "3DS/Debug\tctr_hooks\t1\tint\t0\t1\tStubs\tIPC hooks\t0=Off|1=On\n"
-                      "Vita/Debug\tvita_hle_trace\t0\tint\t0\t2\tImports\tImport trace\t0=Off|1=Missing|2=All\n"
+                      "Vita/Debug\tvita_hle_trace\t0\tint\t0\t3\tImports\tImport trace\t0=Off|1=Missing|2=All|3=Inventory\n"
                       "On-screen controls\tcontrols\t2\tint\t0\t2\tShown\tShow controls\t0=Off|1=On|2=Auto\n"
                       "On-screen controls\ttouch\t2\tint\t0\t2\tTouch\tTouch screen\t"
                       "0=Off|1=Fingers|2=Fingers and mouse\n"

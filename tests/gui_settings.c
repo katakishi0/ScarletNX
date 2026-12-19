@@ -1060,7 +1060,7 @@ int main(int argc, char** argv) {
                                    "3DS\tctr_model\tauto\ttext\t\t\tThe console\tConsole\t"
                                    "auto=Auto|old=Old 3DS|new=New 3DS\t\n"
                                    "3DS/Debug\tctr_hooks\t1\tint\t0\t1\tStubs\tIPC hooks\t0=Off|1=On\n"
-                                   "Vita/Debug\tvita_hle_trace\t0\tint\t0\t2\tImports\tImport trace\t0=Off|1=On\n"
+                                   "Vita/Debug\tvita_hle_trace\t0\tint\t0\t3\tImports\tImport trace\t0=Off|1=On\n"
                                    "Linux\tlinux_isolated\t0\tint\t0\t1\tNo host\tIsolated\t0=Off|1=On\n"
                                    "Android\tandroid_jit_opt\t0\tint\t0\t1\tLevel\tJIT level\t0=Off|1=On\n"
                                    "DS\tnds_aot\t0\tint\t0\t1\tAhead\tAOT\t0=Off|1=On\n"
@@ -1194,8 +1194,8 @@ int main(int argc, char** argv) {
     {
         static const char vita[] = "Display\tfullscreen\t0\tint\t0\t1\tWhole screen\tFullscreen\t0=Off|1=On\n"
                                    "3DS/Debug\tctr_hooks\t1\tint\t0\t1\tStubs\tIPC hooks\t0=Off|1=On\n"
-                                   "Vita/Debug\tvita_hle_trace\t0\tint\t0\t2\tImports\tImport trace\t"
-                                   "0=Off|1=Missing|2=All\n"
+                                   "Vita/Debug\tvita_hle_trace\t0\tint\t0\t3\tImports\tImport trace\t"
+                                   "0=Off|1=Missing|2=All|3=Inventory\n"
                                    "Vita/Debug\tvita_gxm_trace\t0\tint\t0\t1\tScenes\tGXM trace\t0=Off|1=On\n";
         assert(!gui_settings_read(&s, vita));
         assert(!gui_settings_console_options(&s, SNX_SYSTEM_VITA, options) && gui_settings_set(&s, "ctr_hooks", "0") &&

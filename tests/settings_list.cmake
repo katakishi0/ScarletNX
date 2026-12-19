@@ -124,7 +124,7 @@ endif()
 # the Vita driver's, on the Vita group's Debug page (the launcher passes each one picked to a Vita game's run); the
 # lockstep rows only a build configured with -DSNX_VITA_LOCKSTEP=ON has, greyed in any other; its scripted input and the
 # press and screenshot rows that go with it, a run's own, on no page
-foreach(row "\nVita/Debug\tvita_hle_trace\t0\tint\t0\t2\t" "\tImport trace\t0=Off|1=Missing|2=All\t\n"
+foreach(row "\nVita/Debug\tvita_hle_trace\t0\tint\t0\t3\t" "\tImport trace\t0=Off|1=Missing|2=All|3=Inventory\t\n"
             "\nVita/Debug\tvita_gxm_trace\t0\tint\t0\t1\t")
     string(FIND "${list}" "${row}" at)
     if(at LESS 0)

@@ -41,7 +41,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SNX_TESTS: ${{ inputs.tests == false && 'false' || 'true' }}
+  # the tests run unless a run by hand turns them off (on a push, inputs.tests is empty, not false)
+  SNX_TESTS: ${{ github.event_name == 'workflow_dispatch' && inputs.tests == false && 'false' || 'true' }}
   SNX_LTO_INPUT: ${{ inputs.lto == true && 'true' || 'false' }}
 
 jobs:
@@ -101,7 +102,7 @@ jobs:
           update: true
           path-type: strict
           install: >-
-            git make patch perl patchutils mingw-w64-clang-x86_64-glslang
+            git make patch perl patchutils zip mingw-w64-clang-x86_64-glslang
             mingw-w64-clang-x86_64-clang mingw-w64-clang-x86_64-llvm
             mingw-w64-clang-x86_64-lld mingw-w64-clang-x86_64-cmake
             mingw-w64-clang-x86_64-ninja mingw-w64-clang-x86_64-meson

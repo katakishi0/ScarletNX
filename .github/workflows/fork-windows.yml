@@ -170,7 +170,13 @@ jobs:
 
       - name: Test native tooling and indexed filesystems
         if: env.SNX_TESTS == 'true'
-        run: bash scripts/ci/windows.sh tests
+        # scripts/ci/windows.sh tests, but the census without 3ds: SNX_BUILD_3DS is OFF, so the build has no 3DS test
+        run: |
+          set -euo pipefail
+          status=0
+          ctest --test-dir build/default --output-on-failure --parallel 4 --output-junit "$PWD/tests.xml" || status=$?
+          python scripts/recompile-census.py tests.xml --without 3ds || status=1
+          exit "$status"
 
       - name: Bundle runtime DLLs and licenses
         run: bash scripts/ci/windows.sh bundle

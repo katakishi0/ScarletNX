@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright 2026 the ScarletNX contributors
 """scripts/recompile-census.py on JUnit files as ctest writes them: the line of every program is printed, and one with no
-test, that did not run, was skipped, said no count or passed with a part left, fails and is named. And the programs are
-those of tests/CMakeLists.txt and tests/recompile_census.c."""
+test, that did not run, was skipped, said no count or passed with a part left, fails and is named, but not a program
+--without leaves out. And the programs are those of tests/CMakeLists.txt and tests/recompile_census.c."""
 
 import importlib.util
 import os
@@ -51,7 +51,7 @@ def whole():
     return out
 
 
-def run(cases, summary=None):
+def run(cases, summary=None, without=()):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / 'tests.xml'
         path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<testsuite>' + ''.join(cases) + '</testsuite>\n')
@@ -59,7 +59,11 @@ def run(cases, summary=None):
         if summary:
             env['GITHUB_STEP_SUMMARY'] = str(summary)
         done = subprocess.run(
-            [sys.executable, str(SCRIPT), str(path)], capture_output=True, text=True, env=env, check=False
+            [sys.executable, str(SCRIPT), str(path), *[f'--without={p}' for p in without]],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
         )
     return done.returncode, done.stdout, done.stderr
 
@@ -109,6 +113,17 @@ check(
     status == 0 and 'census: switch: arm64 back end: 20348 of 20349 functions (1.2 s)' in said,
     (status, said, why),
 )
+cases = whole()
+del cases[module.TEST + '3ds']
+status, said, why = run(cases.values(), without=['3ds'])
+check('a program --without names is not asked for', status == 0 and not why and 'census: 3ds' not in said, (status, why))
+del cases[module.TEST + 'switch']
+status, said, why = run(cases.values(), without=['3ds'])
+check('a program not left out, with no test, still fails', status == 1 and 'switch: no test of it' in why, (status, why))
+done = subprocess.run(
+    [sys.executable, str(SCRIPT), 'no-such.xml', '--without=wii'], capture_output=True, text=True, check=False
+)
+check('a program that is not one of them', done.returncode == 2, done.returncode)
 done = subprocess.run([sys.executable, str(SCRIPT), 'no-such.xml'], capture_output=True, text=True, check=False)
 check('no file', done.returncode == 1 and 'no-such.xml' in done.stderr, done.stderr)
 

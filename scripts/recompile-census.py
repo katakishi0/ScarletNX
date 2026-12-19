@@ -4,12 +4,13 @@
 """How many of each whole program's functions and blocks the host's native back end made, from ctest's JUnit file.
 
     ctest --test-dir build/default --output-on-failure --output-junit "$PWD/tests.xml"
-    scripts/recompile-census.py tests.xml
+    scripts/recompile-census.py tests.xml [--without 3ds]
 
 The tests recompile_census_* (tests/CMakeLists.txt: label census) recompile a whole program of each kind and fail where
 the native back end left some of it, and ctest prints nothing of a test that passes. This prints the line each said, what
 its recompile counted, and fails for a program with no test, or one that did not run or was skipped: a host that has no
-native back end skips them, and every job that calls this is of a host that has one. The table goes to
+native back end skips them, and every job that calls this is of a host that has one. --without names the programs that
+the build left out (a build with SNX_BUILD_3DS=OFF has no 3DS test): they are not asked for. The table goes to
 GITHUB_STEP_SUMMARY too, where it is set. tests/recompile_census_test.py runs it.
 """
 
@@ -25,11 +26,12 @@ TEST = 'recompile_census_'
 LINE = re.compile(r'^census: (\S+): (\S+) back end: (\d+) of (\d+) (.+?)(?:, LLVM the rest)?$', re.M)
 
 
-def read(path):
+def read(path, without=()):
     """({program: (back end, made, of, what, seconds)}, [what is wrong]) of a JUnit file of ctest's"""
     rows, wrong = {}, []
     cases = {case.get('name'): case for case in ET.parse(path).getroot().iter('testcase')}
     for program in PROGRAMS:
+        if program in without: continue
         case = cases.get(TEST + program)
         if case is None:
             wrong.append(f'{program}: no test of it')
@@ -59,9 +61,12 @@ def table(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('junit', help="ctest's --output-junit file")
-    path = parser.parse_args().junit
+    parser.add_argument('--without', action='append', choices=PROGRAMS, default=[], metavar='PROGRAM',
+                        help='a program the build left out')
+    args = parser.parse_args()
+    path = args.junit
     try:
-        rows, wrong = read(path)
+        rows, wrong = read(path, args.without)
     except (OSError, ET.ParseError) as e:
         raise SystemExit(f'recompile-census: {path}: {e}') from None
     for program, (back_end, made, of, what, seconds) in rows.items():

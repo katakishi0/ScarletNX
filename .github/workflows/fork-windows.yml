@@ -181,9 +181,8 @@ jobs:
       - name: Bundle runtime DLLs and licenses
         run: bash scripts/ci/windows.sh bundle
 
-      # a zip of stage/bin, the folder a player unzips and runs
+      # a zip of stage/bin, the folder a player unzips and runs, with MSYS2's zip (bash here is Git's, without it)
       - name: Make the zip and its SHA-256
-        shell: bash
         run: |
           set -euo pipefail
           cd stage

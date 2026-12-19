@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+#
+# SceLibRng: documented cryptographic random-number wrapper.
+family rng
+[0xb2700165] hook sceKernelGetRandomNumber(addr dst, u32 length) -> u32 = vita_rng_get_random_number

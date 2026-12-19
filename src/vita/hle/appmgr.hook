@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+#
+# SceAppMgrUser functions used by VitaXMB's storage/status screen.
+family appmgr
+[0x67705391] hook sceAppMgrGetDevInfo(addr dev, addr max_size, addr free_size) -> u32 = vita_appmgr_get_dev_info

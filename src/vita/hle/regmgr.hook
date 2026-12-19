@@ -6,3 +6,4 @@
 family regmgr
 [0x74a0fb10] hook sceRegMgrGetRegVersion() -> u32 = vita_regmgr_get_reg_version
 [0x282027b7] hook sceRegMgrIsBlueScreen() -> u32 = vita_regmgr_is_blue_screen
+[0x16ddf3dc] hook sceRegMgrGetKeyInt(addr category, addr name, addr value) -> u32 = vita_regmgr_get_key_int

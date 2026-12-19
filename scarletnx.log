@@ -1,0 +1,384 @@
+ScarletNX pos/fork-windows-build ec3989b, committed 2026-12-19 (clang 23.1.8, Windows x86_64)
+Message: scarletnx-logs-2026-12-19_01-36-00.zip está em ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\share, aberta
+
+== summary ==
+### `VitaXMB`
+
+- **Console:** Vita
+- **Build:** `pos/fork-windows-build ec3989b`, committed 2026-12-19, 0 days before this run
+- **Ended:** fatal after 2.8 s
+- **Signature:** `fatal upscaler Off, anti-aliasing Off`
+
+<details><summary>Warnings</summary>
+
+```
+vita: SceGxmInternalForVsh's 0xa04f5fac is not implemented (thread "main thread", lr 0x81078ff9)
+vita: SceShellUtil's 0xe8ad11ec is not implemented (thread "main thread", lr 0x8102605d)
+vita: SceShellUtil's 0xa9537233 is not implemented (thread "main thread", lr 0x81026063)
+```
+</details>
+
+== the last run: ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\last-run.log ==
+$ ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\scarletnx.exe scarletnx-vita --game=D:\Emulador\recompíled\VXMB00001 --fullscreen=0 --controls=2 --launcher-picks=1 --from-launcher=1
+log: written to D:\Emulador\recompíled\VXMB00001\VXMB00001.log
+Module VitaXMB: 251 imports, 3 exports, module_start 0x8102dd31
+ScarletNX - VitaXMB (Vita)
+build: ScarletNX pos/fork-windows-build ec3989b, committed 2026-12-19 (clang 23.1.8, Windows x86_64)
+run: started 2026-12-19 04:35:49 UTC
+freedreno: tu_dont_reserve_descriptor_set=true, for the fifth descriptor set
+scarletnx-vita: graphics pipeline libraries off (the device has no VK_EXT_graphics_pipeline_library): each pipeline compiles its shaders whole
+vulkan: VK_EXT_external_memory_host: on (auto: the driver has it, and no ban holds)
+vulkan: VK_KHR_swapchain: on (auto: the driver has it, and no ban holds)
+vulkan: VK_KHR_dynamic_rendering_local_read: off (the driver has it not)
+vulkan: VK_EXT_rasterization_order_attachment_access: off (the driver has it not)
+vulkan: VK_KHR_present_id: off (the driver has it not)
+vulkan: VK_EXT_graphics_pipeline_library: off (the driver has it not)
+scarletnx-vita: the device is Intel(R) HD Graphics Gen11, driver Intel Corporation Intel driver, Vulkan 1.3, queue family 0, made with VK_EXT_external_memory_host, VK_KHR_swapchain
+gpu_pstate=auto: Intel(R) HD Graphics Gen11, an integrated GPU: no way to hold this GPU's clocks on Windows: its driver chooses them
+scarletnx-vita: the window shows its images at the display's refresh, in order (fifo) (vsync=1)
+scarletnx-vita: frame_pacing=1: the device has no VK_KHR_present_id and VK_KHR_present_wait: the console's timer alone paces the frames
+scarletnx-vita: upscaler Off, anti-aliasing Off
+controls=2 (Auto): hidden, the device has no touch screen
+vita: sceIoOpen("tty0:", flags 0x1) -> 0x30000 (tty)
+vita: sceIoOpen("tty0:", flags 0x2) -> 0x30000 (tty)
+vita: sceIoOpen("tty0:", flags 0x2) -> 0x30000 (tty)
+vita: SceGxmInternalForVsh's 0xa04f5fac is not implemented (thread "main thread", lr 0x81078ff9)
+  args r0-r3 8233ee48 8233ff68 00000001 8233ee54; code before the call: 9208 f342 e3fa 9b01 b9d0 2201 609a f248 7319 eddf 1b17 f2c8 1307 a802 eddf 0b16 9304 ab05 edcd 1b02 f943 078f f342 e2a4
+vita: SceShellUtil's 0xe8ad11ec is not implemented (thread "main thread", lr 0x8102605d)
+  args r0-r3 00000000 00100000 3f800000 00000001; code before the call: 1392 6818 6bc3 b103 4798 4620 f388 f0ba 0000 0000 e92d 4ff0 f247 2440 ed2d 8b10 f5ad 5d80 b085 f052 ffab 2000 f395 e6ca
+vita: SceShellUtil's 0xa9537233 is not implemented (thread "main thread", lr 0x81026063)
+  args r0-r3 00000001 00100000 3f800000 00000001; code before the call: b103 4798 4620 f388 f0ba 0000 0000 e92d 4ff0 f247 2440 ed2d 8b10 f5ad 5d80 b085 f052 ffab 2000 f395 e6ca 2001 f395 e6d0
+vita: sceIoOpen("app0:assets/font.otf", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:/assets/psp/ltn0.pgf", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_system.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_photo.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_music.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_video.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_game.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_network.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_emulator.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_utility.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_trophy.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_trophy_cup.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_theme.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_psp.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_save_energy.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_photo.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_sound.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_video.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_network.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_game.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_savedata.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_folder.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_ms.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_update.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_badge.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_browser.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_remote.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sharing.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_date.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_cnf_usb.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_rss.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_manual.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_lftv.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_umd.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/opening.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/cancel.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/cursor.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/confirm.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/startgame.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/category.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/option.pcm", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/sounds/error.pcm", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:data/VitaXMB/config.bin", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:data/VitaXMB/log.txt", flags 0x302) -> 0x1
+vita: sceIoOpen("ux0:/data/VitaXMB/theme.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ur0:tai/config.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:/data/VitaXMB/psp_autorun.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("app0:assets/icons/tex_sys_nes.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_snes.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_gb.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_gbc.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_gba.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_md.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_sms.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_gg.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_scd.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_s32x.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_pce.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_pcecd.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_neogeo.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_ngp.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_ws.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_wsc.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_a2600.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_a5200.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_a7800.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_lynx.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_atarist.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_amiga.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_c64.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_msx.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_msx2.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_zx.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_arcade.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_mame.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_coleco.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_vectrex.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_psx.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_psp.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/icons/tex_sys_psm.png", flags 0x1) -> 0x1
+vita: sceIoOpen("ux0:/data/VitaXMB/columns.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:/data/VitaXMB/folders.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:data/VitaXMB/psp_seen.bin", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:data/VitaXMB/psp_seen.bin", flags 0x602) -> 0x1
+vita: sceIoOpen("ux0:/data/VitaXMB/renames.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:/data/VitaXMB/lastplayed.txt", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:user/00/savedata/VXMB00001/sce_sys/param.sfo", flags 0x1) -> 0x80010002
+vita: sceIoOpen("app0:/assets/psp/system_plugin_fg.rco", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/psp/status_battery.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/psp/status_battery_shadow.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/psp/status_mute.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/psp/status_mute_shadow.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/psp/status_busy.png", flags 0x1) -> 0x1
+vita: sceIoOpen("app0:assets/psp/status_busy_shadow.png", flags 0x1) -> 0x1
+vita: sceIoOpen("ux0:/data/VitaXMB/noboot", flags 0x1) -> 0x80010002
+vita: sceIoOpen("tmp0:/VitaXMB_ran", flags 0x602) -> 0x80010002
+vita: sceIoOpen("ux0:data/VitaXMB/boottime.bin", flags 0x1) -> 0x80010002
+vita: sceIoOpen("ux0:data/VitaXMB/boottime.bin", flags 0x602) -> 0x1
+vita: sceIoOpen("app0:/assets/psp/opening_plugin.rco", flags 0x1) -> 0x1
+*** Host exception 0xc0000005 at host pc 00007FFE252E8C19, address 0000019DADE00001 (write)
+*** Crash: data abort at 0x00000001 in thread "main thread" at pc 0x817bb384
+  pc 0x817bb384 is 7919188 bytes into the export NID 0x935cd196 (library 0x00000000) at 0x8102dd31
+  lr 0x810793cb is 308891 bytes into the export NID 0x935cd196 (library 0x00000000) at 0x8102dd31
+  blocks before: 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 8102f763 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbd80 817bbb50 817bbd80 817bbb50 817bbd80 810330e9 810330e9 810330e9 817bb9b4 81056e37 810330e9 810330e9 810330e9 810330e9 810330e9 8105e64b 81047ac7 8105e66b 8105e681 8105e695 817bbb70 8105e6a7 8105e6b5 8105e6c1 8105e6e1 8105e6ef 810473dd 810474ed 81047259 81047579 81047479 8104724b 8104730f 8104728f 8104758f 8105e703 810474f9 81047239 8105e711 8105e71f 8105e73f 8105e80f 810794b7 8107949f 8105e813 810793a7 810793b1 810793b9 810793cb 810793d7 810793ed 8105e817 8105e9e9 8105e8d7 810795e1 817bb9b4 81071bff 817bb9b4 81056df5 817bb9b4 8103e447 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb1b4 810795fd 8105e8db 81053499 8105e957 81053377 810533f5 810533fb 8105e967 813dc9ac 817bb860 8105e979 817bbd80 81079b41 81079be1 817bbb70 81079bef 81079c03 81079c21 81079c51 81079c6b 81079c93 81048153 817bb4e0 8104815f 81079521
+  r0  0x00000001  r1  0x81940684  r2  0x00000000  r3  0x00000004
+  r4  0x81d7e628  r5  0x81cdf620  r6  0x81ae3700  r7  0x82717180
+  r8  0x00000000  r9  0x81cdf620  r10 0x818125a0  r11 0xac769185
+  r12 0x82716fd4  r13 0x8233c8a0  r14 0x810793cb  r15 0x817bb384
+  cpsr 0x60070010 fpscr 0x80000010
+  stack: 0x810480e9 0x8105eb87
+  code 81079520 T: 6863 2201 f8c4 2258 bb43 b006 bd10 f24e 6428 460a f2c8 14d7 68a3 bb73 f8d4 3248 f8df c084 4611 eb04 0283 f8cd c00c f1ac 00b4 eb03 0c43 2300 eb00 100c 9002 f8d2
+  code 8104815e T: 6820 e7bb 2000 b006 ecbd 8b02 e8bd 81f0 2000 4770 4a6c eddf 7a6c ed92 7a00 ed52 0a01 ee87 0a27 ee30 0a08 f356 f710 f64b 6328 f240 222c f2c8 13bd f2c8 1294 6818
+  code 817bb4e0: 0046 ef00 ff1e e12f 0000 e1a0 0000 0000 001d ef00 ff1e e12f 0000 e1a0 0000 0000 003b ef00 ff1e e12f 0000 e1a0 0000 0000 0027 ef00 ff1e e12f 0000 e1a0 0000 0000
+  code 81048152 T: 6020 b128 2201 4611 f031 fe77 6820 e7bb 2000 b006 ecbd 8b02 e8bd 81f0 2000 4770 4a6c eddf 7a6c ed92 7a00 ed52 0a01 ee87 0a27 ee30 0a08 f356 f710 f64b 6328 f240
+  code 81079c92 T: 9b06 2800 61a3 da87 2b00 d03d 4618 e039 f1b3 6f00 d045 f1b3 4f15 bf18 2104 d18c f104 0310 2210 9300 4631 2303 f002 fcf5 4607 2800 f43f af6c 4632 4659 f32c f137
+  code 81079c6a T: 2800 db51 2301 9609 a906 f8ad 3024 a807 f04f 33ff e9cd 630a e9cd 6606 f8ad 5020 f8ad 8022 f341 e2b0 9b06 2800 61a3 da87 2b00 d03d 4618 e039 f1b3 6f00 d045 f1b3
+  code 81079c50 T: f44f 41c0 9000 463b f2c0 1126 f44f 3288 f104 004c 9601 f341 e2cc 2800 db51 2301 9609 a906 f8ad 3024 a807 f04f 33ff e9cd 630a e9cd 6606 f8ad 5020 f8ad 8022 f341
+  code 81079c20 T: 42b0 db76 f105 071f f108 011f f027 071f f021 011f fb07 f101 f104 0360 f248 0060 2210 9300 f6c0 4020 2303 0089 f002 fd2e f44f 41c0 9000 463b f2c0 1126 f44f 3288
+  code 81079c02 T: 2300 6163 2600 f104 001c 4633 4632 4631 e9cd 5703 e9cd 5801 9600 f341 e2d8 42b0 db76 f105 071f f108 011f f027 071f f021 011f fb07 f101 f104 0360 f248 0060 2210
+  code 81079bee T: 2300 464a 9301 4639 462b 4620 f8cd 8000 f341 e468 2300 6163 2600 f104 001c 4633 4632 4631 e9cd 5703 e9cd 5801 9600 f341 e2d8 42b0 db76 f105 071f f108 011f f027
+  code 817bbb70: 0065 ef00 ff1e e12f 0000 e1a0 0000 0000 007c ef00 ff1e e12f 0000 e1a0 0000 0000 0057 ef00 ff1e e12f 0000 e1a0 0000 0000 006f ef00 ff1e e12f 0000 e1a0 0000 0000
+  code 81079be0 T: 4607 2800 d0dd 4632 2100 f32c f1a9 2300 464a 9301 4639 462b 4620 f8cd 8000 f341 e468 2300 6163 2600 f104 001c 4633 4632 4631 e9cd 5703 e9cd 5801 9600 f341 e2d8
+  mem 81940684 (r1): 00000010 0000e401 00000001 00000000 656c4375 6f437261 00726f6c 00505847
+  mem 81d7e628 (r4): 00000000 00000000 00000001 80802002 00000000 00000000 00000000 00000000
+  mem 81cdf620 (r5): 00000001 00000016 0000000b 00000005 c20fe2a3 c12f306f 40e500ce c20fe2a3
+  mem 81ae3700 (r6): 00000000 00000000 4e6e6b28 4e6e6b28 4e6e6b28 00000000 00000000 00000000
+  mem 82717180 (r7): 851c1888 0002e130 46525000 00000100 00000000 00000000 000000a4 ffffffff
+  mem 818125a0 (r10): 0000001c 00000016 00000018 00ffffff 00ffffff 00ffffff 817c0ebc 817c0ec4
+  mem 82716fd4 (r12): 00000000 000001e0 00000110 000001e0 8c5b6000 00000000 00000000 00000000
+  thread 0x40010001 "main thread": pc 0x817bb384 lr 0x810793cb sp 0x8233c8a0
+  thread 0x40010075 "xmb_sys": pc 0x817bb9b4 lr 0x81035b03 sp 0x8bd34f28, waits on a delay 0x00000000
+  thread 0x40010077 "xmb_audio": pc 0x817bbad4 lr 0x81034dcf sp 0x8bd42f80, waits on audio output 0x00000000
+  thread 0x400100f5 "xmb_bg": pc 0x817bb9b4 lr 0x8103e447 sp 0x8c3f5f70, waits on a delay 0x00000000
+  thread 0x400100f7 "xmb_dec": pc 0x817bb9b4 lr 0x810570d7 sp 0x8c435fd0, waits on a delay 0x00000000
+  thread 0x400100f9 "xmb_music": pc 0x817bb9b4 lr 0x81071bff sp 0x8c475ef8, waits on a delay 0x00000000
+  thread 0x40010101 "pthread": pc 0x817bb9b4 lr 0x8104a65f sp 0x8c575ec8, waits on a delay 0x00000000
+  thread 0x40010107 "xmb_icons": pc 0x817bb9b4 lr 0x81056df5 sp 0x8c5b5fc0, waits on a delay 0x00000000
+*** Crash: signal 11
+
+[ended, status 3]
+
+
+== the last recompile of the queue: ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\last-recompile.log ==
+$ ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\scarletnx.exe scarletnx-vita -r D:\Emulador\VitaXMB-v1.11.0.vpk --data ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx --outdir D:\Emulador\recompíled
+Extracting D:\Emulador\VitaXMB-v1.11.0.vpk into D:\Emulador\recompíled\VXMB00001\app
+log: written to D:\Emulador\recompíled\VXMB00001\VXMB00001.log
+Module VitaXMB: 251 imports, 3 exports, module_start 0x8102dd31
+Recompiling VitaXMB (Vita AArch32)
+Discovered 1656406 blocks
+x86-64 back end: 1656406 of 1656406 blocks
+Compiled 1/1 chunks of blocks
+Compiled 1656406 blocks into D:\Emulador\recompíled\VXMB00001\VXMB00001_code.dll
+The game's runtime is D:\Emulador\recompíled\VXMB00001\VXMB00001.exe
+
+[ended, status 0]
+
+
+== the launcher's log: ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\scarletnx-console-2026-12-19.log ==
+2026-12-19 01:33:45 [396] ScarletNX pos/fork-windows-build ec3989b, committed 2026-12-19 (clang 23.1.8, Windows x86_64) starts, its data folder ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx
+2026-12-19 01:33:45 [396] disk: 15838 MiB free of 118528 MiB
+2026-12-19 01:33:45 [396] its runs' logs ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\last-run.log and ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\last-recompile.log
+
+
+== fatal errors: ~\Videos\ScarletNX-windows-x86_64-ec3989b\bin\.scarletnx\state\scarletnx-error.log ==
+
+
+== D:\Emulador\recompíled\VXMB00001\VXMB00001.log ==
+[   0.00] log: written to D:\Emulador\recompíled\VXMB00001\VXMB00001.log
+[   0.11] Module VitaXMB: 251 imports, 3 exports, module_start 0x8102dd31
+[   1.27] ScarletNX - VitaXMB (Vita)
+[   1.27] build: ScarletNX pos/fork-windows-build ec3989b, committed 2026-12-19 (clang 23.1.8, Windows x86_64)
+[   1.27] run: started 2026-12-19 04:35:49 UTC
+[   1.42] freedreno: tu_dont_reserve_descriptor_set=true, for the fifth descriptor set
+[   1.53] scarletnx-vita: graphics pipeline libraries off (the device has no VK_EXT_graphics_pipeline_library): each pipeline compiles its shaders whole
+[   1.54] vulkan: VK_EXT_external_memory_host: on (auto: the driver has it, and no ban holds)
+[   1.54] vulkan: VK_KHR_swapchain: on (auto: the driver has it, and no ban holds)
+[   1.54] vulkan: VK_KHR_dynamic_rendering_local_read: off (the driver has it not)
+[   1.54] vulkan: VK_EXT_rasterization_order_attachment_access: off (the driver has it not)
+[   1.54] vulkan: VK_KHR_present_id: off (the driver has it not)
+[   1.54] vulkan: VK_EXT_graphics_pipeline_library: off (the driver has it not)
+[   1.54] scarletnx-vita: the device is Intel(R) HD Graphics Gen11, driver Intel Corporation Intel driver, Vulkan 1.3, queue family 0, made with VK_EXT_external_memory_host, VK_KHR_swapchain
+[   1.54] gpu_pstate=auto: Intel(R) HD Graphics Gen11, an integrated GPU: no way to hold this GPU's clocks on Windows: its driver chooses them
+[   1.72] scarletnx-vita: the window shows its images at the display's refresh, in order (fifo) (vsync=1)
+[   1.72] scarletnx-vita: frame_pacing=1: the device has no VK_KHR_present_id and VK_KHR_present_wait: the console's timer alone paces the frames
+[   1.73] scarletnx-vita: upscaler Off, anti-aliasing Off
+[   1.79] controls=2 (Auto): hidden, the device has no touch screen
+[   1.79] vita: sceIoOpen("tty0:", flags 0x1) -> 0x30000 (tty)
+[   1.79] vita: sceIoOpen("tty0:", flags 0x2) -> 0x30000 (tty)
+[   1.79] vita: sceIoOpen("tty0:", flags 0x2) -> 0x30000 (tty)
+[   1.80] vita: SceGxmInternalForVsh's 0xa04f5fac is not implemented (thread "main thread", lr 0x81078ff9)
+[   1.80]   args r0-r3 8233ee48 8233ff68 00000001 8233ee54; code before the call: 9208 f342 e3fa 9b01 b9d0 2201 609a f248 7319 eddf 1b17 f2c8 1307 a802 eddf 0b16 9304 ab05 edcd 1b02 f943 078f f342 e2a4
+[   1.80] vita: SceShellUtil's 0xe8ad11ec is not implemented (thread "main thread", lr 0x8102605d)
+[   1.80]   args r0-r3 00000000 00100000 3f800000 00000001; code before the call: 1392 6818 6bc3 b103 4798 4620 f388 f0ba 0000 0000 e92d 4ff0 f247 2440 ed2d 8b10 f5ad 5d80 b085 f052 ffab 2000 f395 e6ca
+[   1.80] vita: SceShellUtil's 0xa9537233 is not implemented (thread "main thread", lr 0x81026063)
+[   1.80]   args r0-r3 00000001 00100000 3f800000 00000001; code before the call: b103 4798 4620 f388 f0ba 0000 0000 e92d 4ff0 f247 2440 ed2d 8b10 f5ad 5d80 b085 f052 ffab 2000 f395 e6ca 2001 f395 e6d0
+[   1.80] vita: sceIoOpen("app0:assets/font.otf", flags 0x1) -> 0x1
+[   1.83] vita: sceIoOpen("app0:/assets/psp/ltn0.pgf", flags 0x1) -> 0x1
+[   1.83] vita: sceIoOpen("app0:assets/icons/tex_system.png", flags 0x1) -> 0x1
+[   1.84] vita: sceIoOpen("app0:assets/icons/tex_photo.png", flags 0x1) -> 0x1
+[   1.84] vita: sceIoOpen("app0:assets/icons/tex_music.png", flags 0x1) -> 0x1
+[   1.85] vita: sceIoOpen("app0:assets/icons/tex_video.png", flags 0x1) -> 0x1
+[   1.85] vita: sceIoOpen("app0:assets/icons/tex_game.png", flags 0x1) -> 0x1
+[   1.85] vita: sceIoOpen("app0:assets/icons/tex_network.png", flags 0x1) -> 0x1
+[   1.85] vita: sceIoOpen("app0:assets/icons/tex_emulator.png", flags 0x1) -> 0x1
+[   1.86] vita: sceIoOpen("app0:assets/icons/tex_utility.png", flags 0x1) -> 0x1
+[   1.86] vita: sceIoOpen("app0:assets/icons/tex_trophy.png", flags 0x1) -> 0x1
+[   1.86] vita: sceIoOpen("app0:assets/icons/tex_trophy_cup.png", flags 0x1) -> 0x1
+[   1.86] vita: sceIoOpen("app0:assets/icons/tex_cnf_theme.png", flags 0x1) -> 0x1
+[   1.87] vita: sceIoOpen("app0:assets/icons/tex_cnf_psp.png", flags 0x1) -> 0x1
+[   1.87] vita: sceIoOpen("app0:assets/icons/tex_cnf_save_energy.png", flags 0x1) -> 0x1
+[   1.87] vita: sceIoOpen("app0:assets/icons/tex_cnf_photo.png", flags 0x1) -> 0x1
+[   1.88] vita: sceIoOpen("app0:assets/icons/tex_cnf_sound.png", flags 0x1) -> 0x1
+[   1.88] vita: sceIoOpen("app0:assets/icons/tex_cnf_video.png", flags 0x1) -> 0x1
+[   1.88] vita: sceIoOpen("app0:assets/icons/tex_cnf_network.png", flags 0x1) -> 0x1
+[   1.89] vita: sceIoOpen("app0:assets/icons/tex_game.png", flags 0x1) -> 0x1
+[   1.89] vita: sceIoOpen("app0:assets/icons/tex_savedata.png", flags 0x1) -> 0x1
+[   1.89] vita: sceIoOpen("app0:assets/icons/tex_folder.png", flags 0x1) -> 0x1
+[   1.89] vita: sceIoOpen("app0:assets/icons/tex_ms.png", flags 0x1) -> 0x1
+[   1.89] vita: sceIoOpen("app0:assets/icons/tex_cnf_update.png", flags 0x1) -> 0x1
+[   1.90] vita: sceIoOpen("app0:assets/icons/tex_badge.png", flags 0x1) -> 0x1
+[   1.90] vita: sceIoOpen("app0:assets/icons/tex_browser.png", flags 0x1) -> 0x1
+[   1.90] vita: sceIoOpen("app0:assets/icons/tex_remote.png", flags 0x1) -> 0x1
+[   1.90] vita: sceIoOpen("app0:assets/icons/tex_sharing.png", flags 0x1) -> 0x1
+[   1.91] vita: sceIoOpen("app0:assets/icons/tex_cnf_date.png", flags 0x1) -> 0x1
+[   1.91] vita: sceIoOpen("app0:assets/icons/tex_cnf_usb.png", flags 0x1) -> 0x1
+[   1.91] vita: sceIoOpen("app0:assets/icons/tex_rss.png", flags 0x1) -> 0x1
+[   1.91] vita: sceIoOpen("app0:assets/icons/tex_manual.png", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/icons/tex_lftv.png", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/icons/tex_umd.png", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/opening.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/cancel.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/cursor.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/confirm.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/startgame.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/category.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/option.pcm", flags 0x1) -> 0x1
+[   1.92] vita: sceIoOpen("app0:assets/sounds/error.pcm", flags 0x1) -> 0x80010002
+[   1.94] vita: sceIoOpen("ux0:data/VitaXMB/config.bin", flags 0x1) -> 0x80010002
+[   1.94] vita: sceIoOpen("ux0:data/VitaXMB/log.txt", flags 0x302) -> 0x1
+[   1.99] vita: sceIoOpen("ux0:/data/VitaXMB/theme.txt", flags 0x1) -> 0x80010002
+[   1.99] vita: sceIoOpen("ur0:tai/config.txt", flags 0x1) -> 0x80010002
+[   1.99] vita: sceIoOpen("ux0:/data/VitaXMB/psp_autorun.txt", flags 0x1) -> 0x80010002
+[   2.02] vita: sceIoOpen("app0:assets/icons/tex_sys_nes.png", flags 0x1) -> 0x1
+[   2.02] vita: sceIoOpen("app0:assets/icons/tex_sys_snes.png", flags 0x1) -> 0x1
+[   2.03] vita: sceIoOpen("app0:assets/icons/tex_sys_gb.png", flags 0x1) -> 0x1
+[   2.03] vita: sceIoOpen("app0:assets/icons/tex_sys_gbc.png", flags 0x1) -> 0x1
+[   2.03] vita: sceIoOpen("app0:assets/icons/tex_sys_gba.png", flags 0x1) -> 0x1
+[   2.03] vita: sceIoOpen("app0:assets/icons/tex_sys_md.png", flags 0x1) -> 0x1
+[   2.04] vita: sceIoOpen("app0:assets/icons/tex_sys_sms.png", flags 0x1) -> 0x1
+[   2.04] vita: sceIoOpen("app0:assets/icons/tex_sys_gg.png", flags 0x1) -> 0x1
+[   2.04] vita: sceIoOpen("app0:assets/icons/tex_sys_scd.png", flags 0x1) -> 0x1
+[   2.04] vita: sceIoOpen("app0:assets/icons/tex_sys_s32x.png", flags 0x1) -> 0x1
+[   2.05] vita: sceIoOpen("app0:assets/icons/tex_sys_pce.png", flags 0x1) -> 0x1
+[   2.05] vita: sceIoOpen("app0:assets/icons/tex_sys_pcecd.png", flags 0x1) -> 0x1
+[   2.06] vita: sceIoOpen("app0:assets/icons/tex_sys_neogeo.png", flags 0x1) -> 0x1
+[   2.06] vita: sceIoOpen("app0:assets/icons/tex_sys_ngp.png", flags 0x1) -> 0x1
+[   2.06] vita: sceIoOpen("app0:assets/icons/tex_sys_ws.png", flags 0x1) -> 0x1
+[   2.07] vita: sceIoOpen("app0:assets/icons/tex_sys_wsc.png", flags 0x1) -> 0x1
+[   2.07] vita: sceIoOpen("app0:assets/icons/tex_sys_a2600.png", flags 0x1) -> 0x1
+[   2.08] vita: sceIoOpen("app0:assets/icons/tex_sys_a5200.png", flags 0x1) -> 0x1
+[   2.08] vita: sceIoOpen("app0:assets/icons/tex_sys_a7800.png", flags 0x1) -> 0x1
+[   2.08] vita: sceIoOpen("app0:assets/icons/tex_sys_lynx.png", flags 0x1) -> 0x1
+[   2.09] vita: sceIoOpen("app0:assets/icons/tex_sys_atarist.png", flags 0x1) -> 0x1
+[   2.09] vita: sceIoOpen("app0:assets/icons/tex_sys_amiga.png", flags 0x1) -> 0x1
+[   2.09] vita: sceIoOpen("app0:assets/icons/tex_sys_c64.png", flags 0x1) -> 0x1
+[   2.09] vita: sceIoOpen("app0:assets/icons/tex_sys_msx.png", flags 0x1) -> 0x1
+[   2.09] vita: sceIoOpen("app0:assets/icons/tex_sys_msx2.png", flags 0x1) -> 0x1
+[   2.10] vita: sceIoOpen("app0:assets/icons/tex_sys_zx.png", flags 0x1) -> 0x1
+[   2.10] vita: sceIoOpen("app0:assets/icons/tex_sys_arcade.png", flags 0x1) -> 0x1
+[   2.11] vita: sceIoOpen("app0:assets/icons/tex_sys_mame.png", flags 0x1) -> 0x1
+[   2.11] vita: sceIoOpen("app0:assets/icons/tex_sys_coleco.png", flags 0x1) -> 0x1
+[   2.11] vita: sceIoOpen("app0:assets/icons/tex_sys_vectrex.png", flags 0x1) -> 0x1
+[   2.11] vita: sceIoOpen("app0:assets/icons/tex_sys_psx.png", flags 0x1) -> 0x1
+[   2.12] vita: sceIoOpen("app0:assets/icons/tex_sys_psp.png", flags 0x1) -> 0x1
+[   2.12] vita: sceIoOpen("app0:assets/icons/tex_sys_psm.png", flags 0x1) -> 0x1
+[   2.12] vita: sceIoOpen("ux0:/data/VitaXMB/columns.txt", flags 0x1) -> 0x80010002
+[   2.12] vita: sceIoOpen("ux0:/data/VitaXMB/folders.txt", flags 0x1) -> 0x80010002
+[   2.13] vita: sceIoOpen("ux0:data/VitaXMB/psp_seen.bin", flags 0x1) -> 0x80010002
+[   2.13] vita: sceIoOpen("ux0:data/VitaXMB/psp_seen.bin", flags 0x602) -> 0x1
+[   2.13] vita: sceIoOpen("ux0:/data/VitaXMB/renames.txt", flags 0x1) -> 0x80010002
+[   2.13] vita: sceIoOpen("ux0:/data/VitaXMB/lastplayed.txt", flags 0x1) -> 0x80010002
+[   2.13] vita: sceIoOpen("ux0:user/00/savedata/VXMB00001/sce_sys/param.sfo", flags 0x1) -> 0x80010002
+[   2.59] vita: sceIoOpen("app0:/assets/psp/system_plugin_fg.rco", flags 0x1) -> 0x1
+[   2.59] vita: sceIoOpen("app0:assets/psp/status_battery.png", flags 0x1) -> 0x1
+[   2.60] vita: sceIoOpen("app0:assets/psp/status_battery_shadow.png", flags 0x1) -> 0x1
+[   2.62] vita: sceIoOpen("app0:assets/psp/status_mute.png", flags 0x1) -> 0x1
+[   2.62] vita: sceIoOpen("app0:assets/psp/status_mute_shadow.png", flags 0x1) -> 0x1
+[   2.62] vita: sceIoOpen("app0:assets/psp/status_busy.png", flags 0x1) -> 0x1
+[   2.67] vita: sceIoOpen("app0:assets/psp/status_busy_shadow.png", flags 0x1) -> 0x1
+[   2.72] vita: sceIoOpen("ux0:/data/VitaXMB/noboot", flags 0x1) -> 0x80010002
+[   2.72] vita: sceIoOpen("tmp0:/VitaXMB_ran", flags 0x602) -> 0x80010002
+[   2.72] vita: sceIoOpen("ux0:data/VitaXMB/boottime.bin", flags 0x1) -> 0x80010002
+[   2.73] vita: sceIoOpen("ux0:data/VitaXMB/boottime.bin", flags 0x602) -> 0x1
+[   2.81] vita: sceIoOpen("app0:/assets/psp/opening_plugin.rco", flags 0x1) -> 0x1
+[   2.83] *** Host exception 0xc0000005 at host pc 00007FFE252E8C19, address 0000019DADE00001 (write)
+[   2.83] *** Crash: data abort at 0x00000001 in thread "main thread" at pc 0x817bb384
+[   2.83]   pc 0x817bb384 is 7919188 bytes into the export NID 0x935cd196 (library 0x00000000) at 0x8102dd31
+[   2.83]   lr 0x810793cb is 308891 bytes into the export NID 0x935cd196 (library 0x00000000) at 0x8102dd31
+[   2.83]   blocks before: 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 8102f763 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbb70 817bbb50 817bbd80 817bbb50 817bbd80 817bbb50 817bbd80 810330e9 810330e9 810330e9 817bb9b4 81056e37 810330e9 810330e9 810330e9 810330e9 810330e9 8105e64b 81047ac7 8105e66b 8105e681 8105e695 817bbb70 8105e6a7 8105e6b5 8105e6c1 8105e6e1 8105e6ef 810473dd 810474ed 81047259 81047579 81047479 8104724b 8104730f 8104728f 8104758f 8105e703 810474f9 81047239 8105e711 8105e71f 8105e73f 8105e80f 810794b7 8107949f 8105e813 810793a7 810793b1 810793b9 810793cb 810793d7 810793ed 8105e817 8105e9e9 8105e8d7 810795e1 817bb9b4 81071bff 817bb9b4 81056df5 817bb9b4 8103e447 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb9b4 817bb1b4 810795fd 8105e8db 81053499 8105e957 81053377 810533f5 810533fb 8105e967 813dc9ac 817bb860 8105e979 817bbd80 81079b41 81079be1 817bbb70 81079bef 81079c03 81079c21 81079c51 81079c6b 81079c93 81048153 817bb4e0 8104815f 81079521
+[   2.83]   r0  0x00000001  r1  0x81940684  r2  0x00000000  r3  0x00000004
+[   2.83]   r4  0x81d7e628  r5  0x81cdf620  r6  0x81ae3700  r7  0x82717180
+[   2.83]   r8  0x00000000  r9  0x81cdf620  r10 0x818125a0  r11 0xac769185
+[   2.83]   r12 0x82716fd4  r13 0x8233c8a0  r14 0x810793cb  r15 0x817bb384
+[   2.83]   cpsr 0x60070010 fpscr 0x80000010
+[   2.83]   stack: 0x810480e9 0x8105eb87
+[   2.83]   code 81079520 T: 6863 2201 f8c4 2258 bb43 b006 bd10 f24e 6428 460a f2c8 14d7 68a3 bb73 f8d4 3248 f8df c084 4611 eb04 0283 f8cd c00c f1ac 00b4 eb03 0c43 2300 eb00 100c 9002 f8d2
+[   2.83]   code 8104815e T: 6820 e7bb 2000 b006 ecbd 8b02 e8bd 81f0 2000 4770 4a6c eddf 7a6c ed92 7a00 ed52 0a01 ee87 0a27 ee30 0a08 f356 f710 f64b 6328 f240 222c f2c8 13bd f2c8 1294 6818
+[   2.83]   code 817bb4e0: 0046 ef00 ff1e e12f 0000 e1a0 0000 0000 001d ef00 ff1e e12f 0000 e1a0 0000 0000 003b ef00 ff1e e12f 0000 e1a0 0000 0000 0027 ef00 ff1e e12f 0000 e1a0 0000 0000
+[   2.83]   code 81048152 T: 6020 b128 2201 4611 f031 fe77 6820 e7bb 2000 b006 ecbd 8b02 e8bd 81f0 2000 4770 4a6c eddf 7a6c ed92 7a00 ed52 0a01 ee87 0a27 ee30 0a08 f356 f710 f64b 6328 f240
+[   2.83]   code 81079c92 T: 9b06 2800 61a3 da87 2b00 d03d 4618 e039 f1b3 6f00 d045 f1b3 4f15 bf18 2104 d18c f104 0310 2210 9300 4631 2303 f002 fcf5 4607 2800 f43f af6c 4632 4659 f32c f137
+[   2.83]   code 81079c6a T: 2800 db51 2301 9609 a906 f8ad 3024 a807 f04f 33ff e9cd 630a e9cd 6606 f8ad 5020 f8ad 8022 f341 e2b0 9b06 2800 61a3 da87 2b00 d03d 4618 e039 f1b3 6f00 d045 f1b3
+[   2.83]   code 81079c50 T: f44f 41c0 9000 463b f2c0 1126 f44f 3288 f104 004c 9601 f341 e2cc 2800 db51 2301 9609 a906 f8ad 3024 a807 f04f 33ff e9cd 630a e9cd 6606 f8ad 5020 f8ad 8022 f341
+[   2.83]   code 81079c20 T: 42b0 db76 f105 071f f108 011f f027 071f f021 011f fb07 f101 f104 0360 f248 0060 2210 9300 f6c0 4020 2303 0089 f002 fd2e f44f 41c0 9000 463b f2c0 1126 f44f 3288
+[   2.83]   code 81079c02 T: 2300 6163 2600 f104 001c 4633 4632 4631 e9cd 5703 e9cd 5801 9600 f341 e2d8 42b0 db76 f105 071f f108 011f f027 071f f021 011f fb07 f101 f104 0360 f248 0060 2210
+[   2.83]   code 81079bee T: 2300 464a 9301 4639 462b 4620 f8cd 8000 f341 e468 2300 6163 2600 f104 001c 4633 4632 4631 e9cd 5703 e9cd 5801 9600 f341 e2d8 42b0 db76 f105 071f f108 011f f027
+[   2.83]   code 817bbb70: 0065 ef00 ff1e e12f 0000 e1a0 0000 0000 007c ef00 ff1e e12f 0000 e1a0 0000 0000 0057 ef00 ff1e e12f 0000 e1a0 0000 0000 006f ef00 ff1e e12f 0000 e1a0 0000 0000
+[   2.83]   code 81079be0 T: 4607 2800 d0dd 4632 2100 f32c f1a9 2300 464a 9301 4639 462b 4620 f8cd 8000 f341 e468 2300 6163 2600 f104 001c 4633 4632 4631 e9cd 5703 e9cd 5801 9600 f341 e2d8
+[   2.83]   mem 81940684 (r1): 00000010 0000e401 00000001 00000000 656c4375 6f437261 00726f6c 00505847
+[   2.83]   mem 81d7e628 (r4): 00000000 00000000 00000001 80802002 00000000 00000000 00000000 00000000
+[   2.83]   mem 81cdf620 (r5): 00000001 00000016 0000000b 00000005 c20fe2a3 c12f306f 40e500ce c20fe2a3
+[   2.83]   mem 81ae3700 (r6): 00000000 00000000 4e6e6b28 4e6e6b28 4e6e6b28 00000000 00000000 00000000
+[   2.83]   mem 82717180 (r7): 851c1888 0002e130 46525000 00000100 00000000 00000000 000000a4 ffffffff
+[   2.83]   mem 818125a0 (r10): 0000001c 00000016 00000018 00ffffff 00ffffff 00ffffff 817c0ebc 817c0ec4
+[   2.83]   mem 82716fd4 (r12): 00000000 000001e0 00000110 000001e0 8c5b6000 00000000 00000000 00000000
+[   2.83]   thread 0x40010001 "main thread": pc 0x817bb384 lr 0x810793cb sp 0x8233c8a0
+[   2.83]   thread 0x40010075 "xmb_sys": pc 0x817bb9b4 lr 0x81035b03 sp 0x8bd34f28, waits on a delay 0x00000000
+[   2.83]   thread 0x40010077 "xmb_audio": pc 0x817bbad4 lr 0x81034dcf sp 0x8bd42f80, waits on audio output 0x00000000
+[   2.83]   thread 0x400100f5 "xmb_bg": pc 0x817bb9b4 lr 0x8103e447 sp 0x8c3f5f70, waits on a delay 0x00000000
+[   2.83]   thread 0x400100f7 "xmb_dec": pc 0x817bb9b4 lr 0x810570d7 sp 0x8c435fd0, waits on a delay 0x00000000
+[   2.83]   thread 0x400100f9 "xmb_music": pc 0x817bb9b4 lr 0x81071bff sp 0x8c475ef8, waits on a delay 0x00000000
+[   2.83]   thread 0x40010101 "pthread": pc 0x817bb9b4 lr 0x8104a65f sp 0x8c575ec8, waits on a delay 0x00000000
+[   2.83]   thread 0x40010107 "xmb_icons": pc 0x817bb9b4 lr 0x81056df5 sp 0x8c5b5fc0, waits on a delay 0x00000000
+[   2.83] *** Crash: signal 11
+

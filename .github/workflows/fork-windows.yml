@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+#
+# A build for a fork. build.yml builds every host and publishes to scarletnx/nightly, and a fork cannot push
+# there. This workflow builds only what a fork needs: the Windows x86-64 program (MSYS2 CLANG64, Clang and LLVM),
+# bundled with the DLLs it imports, and the SHA-256 of the zip. It uses the same steps as build.yml's Windows
+# job (scripts/ci/windows.sh), so a build here is the same build.
+#
+# It runs on a push to any branch, on a pull request, and by hand (Actions > Fork Windows x64 > Run workflow).
+# The artifact is "ScarletNX-windows-x86_64-<commit>.zip" plus its ".sha256" file.
+name: Fork Windows x64
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Build and run the tests (ctest)'
+        type: boolean
+        default: true
+      lto:
+        description: 'Link with ThinLTO (slower build, the nightlies use it)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SNX_TESTS: ${{ inputs.tests == false && 'false' || 'true' }}
+  SNX_LTO_INPUT: ${{ inputs.lto == true && 'true' || 'false' }}
+
+jobs:
+  windows-x86_64:
+    name: Windows x86-64 (Clang + LLVM)
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Name the commit
+        id: commit
+        shell: bash
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: echo "short=${SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # MSYS2's git reads no core.autocrlf of Git for Windows: without this every file reads changed
+      - name: Keep the checkout's line ends for MSYS2's git
+        shell: bash
+        run: git config --local core.autocrlf "$(git config core.autocrlf || echo false)"
+
+      - uses: actions/cache@v5
+        with:
+          path: .cache/cpm
+          key: cpmutil-windows-x86_64-${{ hashFiles('cpmfile.json', '.patch/**') }}
+          restore-keys: cpmutil-windows-x86_64-
+
+      - uses: actions/cache/restore@v5
+        with:
+          path: .cache/ccache
+          key: ccache-fork-windows-x86_64-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-fork-windows-x86_64-
+
+      - uses: actions/cache/restore@v5
+        id: deps
+        with:
+          path: .cache/deps
+          key: deps-fork-windows-x86_64-${{ github.run_id }}
+          restore-keys: deps-fork-windows-x86_64-
+
+      - name: Set up the caches
+        shell: bash
+        run: bash scripts/ci/caches-env.sh
+
+      - name: Install Clang, its tools and FFmpeg build tools
+        uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2
+        with:
+          msystem: CLANG64
+          update: true
+          path-type: strict
+          install: >-
+            git make patch perl patchutils mingw-w64-clang-x86_64-glslang
+            mingw-w64-clang-x86_64-clang mingw-w64-clang-x86_64-llvm
+            mingw-w64-clang-x86_64-lld mingw-w64-clang-x86_64-cmake
+            mingw-w64-clang-x86_64-ninja mingw-w64-clang-x86_64-meson
+            mingw-w64-clang-x86_64-nasm mingw-w64-clang-x86_64-pkgconf
+            mingw-w64-clang-x86_64-python mingw-w64-clang-x86_64-ccache
+
+      - name: Check required dependencies
+        run: bash scripts/ci/windows.sh dependencies
+
+      - name: Build the runtime and pinned dependencies
+        id: build
+        env:
+          JDK_ARCH: X64
+          LTO: ${{ env.SNX_LTO_INPUT }}
+        # scripts/ci/windows.sh build with no reference: the A64 differential test skips itself and says why
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_21_X64:?the runner has no JDK 21 in JAVA_HOME_21_X64}"
+          cmake --preset default -DSNX_LTO=${LTO} \
+            -DSNX_FFMPEG_SH="$(cygpath -m /usr/bin/sh.exe)" \
+            -DSNX_FFMPEG_MAKE="$(cygpath -m /usr/bin/make.exe)" \
+            -DPERL_EXECUTABLE="$(cygpath -m /usr/bin/perl.exe)" \
+            -DSNX_OPENSSL_MAKE="$(cygpath -m /usr/bin/make.exe)" \
+            -DCMAKE_DISABLE_FIND_PACKAGE_SDL3=ON -DSNX_DEPLOY=OFF -DBUILD_TESTING=ON -DSNX_TEST_VP9_VECTORS=ON \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build --preset default --parallel "$(getconf _NPROCESSORS_ONLN)"
+          cmake --install build/default --prefix stage
+
+      - name: Trim the compiler cache
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          ccache --show-stats --verbose || true
+          ccache --evict-older-than "$(( $(date +%s) - SNX_CCACHE_START ))s" || true
+          ccache --zero-stats || true
+          du -sh "$CCACHE_DIR" || true
+
+      - name: Save the compiler cache
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .cache/ccache
+          key: ccache-fork-windows-x86_64-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Name the dependency builds
+        id: deps-used
+        shell: bash
+        run: |
+          used=$(find build -path '*/snx-deps/*.dir' -exec cat {} + | sort -u)
+          for d in .cache/deps/*; do grep -qxF "${d##*/}" <<<"$used" || rm -rf "$d"; done
+          echo "key=deps-fork-windows-x86_64-$(sha256sum <<<"$used" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Save the dependency builds
+        if: steps.deps-used.outputs.key != steps.deps.outputs.cache-matched-key
+        uses: actions/cache/save@v5
+        with:
+          path: .cache/deps
+          key: ${{ steps.deps-used.outputs.key }}
+
+      - name: Check the executables' icon and manifest
+        run: bash scripts/ci/windows.sh resources
+
+      - name: Check the native driver
+        run: bash scripts/ci/windows.sh driver
+
+      - name: Test native tooling and indexed filesystems
+        if: env.SNX_TESTS == 'true'
+        run: bash scripts/ci/windows.sh tests
+
+      - name: Bundle runtime DLLs and licenses
+        run: bash scripts/ci/windows.sh bundle
+
+      # a zip of stage/bin, the folder a player unzips and runs
+      - name: Make the zip and its SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd stage
+          zip -qr "../ScarletNX-windows-x86_64-${{ steps.commit.outputs.short }}.zip" bin
+          cd ..
+          sha256sum "ScarletNX-windows-x86_64-${{ steps.commit.outputs.short }}.zip" \
+            > "ScarletNX-windows-x86_64-${{ steps.commit.outputs.short }}.zip.sha256"
+          cat "ScarletNX-windows-x86_64-${{ steps.commit.outputs.short }}.zip.sha256"
+          echo "### $(cat ScarletNX-windows-x86_64-*.zip.sha256)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the zip without the toolchain on PATH
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -Path "ScarletNX-windows-x86_64-${{ steps.commit.outputs.short }}.zip" -DestinationPath unzipped
+          $env:PATH = "$(Resolve-Path unzipped/bin);$env:SystemRoot\System32;$env:SystemRoot"
+          & .\unzipped\bin\scarletnx.exe --help
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: ScarletNX-windows-x86_64-${{ steps.commit.outputs.short }}
+          path: |
+            ScarletNX-windows-x86_64-*.zip
+            ScarletNX-windows-x86_64-*.zip.sha256
+          retention-days: 30
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: failure() && env.SNX_TESTS == 'true'
+        with:
+          name: test-results-${{ steps.commit.outputs.short }}-${{ github.run_attempt }}
+          path: tests.xml
+          retention-days: 7
+          if-no-files-found: ignore

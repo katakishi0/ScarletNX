@@ -111,6 +111,11 @@ typedef struct {
 } GxmContext;
 typedef struct VitaGxm {
     bool initialized;
+    /* Standalone shell/XMB titles can ask SceSharedFb for the shell-owned 960x544
+       surface.  Keep a process-owned replacement for that surface when the shell
+       service is not present. */
+    uint32_t shared_color;
+    uint32_t shared_color_size;
     uint32_t notification_region; /* sceGxmGetNotificationRegion's, made at its first call */
     /* the notifications ended scenes name (sceGxmEndScene): each address written with its value once the GPU drew
        the submission of serial, in order */

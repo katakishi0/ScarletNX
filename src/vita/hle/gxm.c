@@ -515,6 +515,21 @@ uint32_t vita_gxm_begin_scene(VitaProcess* p, VitaThread* t, uint32_t context, u
         for (unsigned i = 0; i < 8; ++i) w[i] = vita_read32(p, color + i * 4);
         c->color = (GxmColorSurface){w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]};
     }
+    /* VitaXMB normally obtains this surface from the shell's SceSharedFb. In a
+       standalone run that service is absent, and the title still submits a
+       960x544 scene with a null/disabled color surface. Give it a real linear
+       RGBA surface instead of silently dropping every draw in that scene. */
+    const GxmTarget* r = &p->gxm->targets[index];
+    if (!c->has_color && r->width == 960 && r->height == 544) {
+        const uint32_t bytes = r->width * r->height * 4;
+        if (!p->gxm->shared_color || p->gxm->shared_color_size < bytes)
+            p->gxm->shared_color = vita_alloc(p, &p->user, bytes, 0x1000),
+            p->gxm->shared_color_size = p->gxm->shared_color ? bytes : 0;
+        if (p->gxm->shared_color) {
+            c->color = (GxmColorSurface){0, r->width, r->height, r->width, p->gxm->shared_color, 0, 0, 0};
+            c->has_color = true;
+        }
+    }
     c->has_depth = depth != 0;
     if (depth) {
         c->depth.control = vita_read32(p, depth);
@@ -526,7 +541,6 @@ uint32_t vita_gxm_begin_scene(VitaProcess* p, VitaThread* t, uint32_t context, u
     }
     /* sceGxmSetDefaultRegionClipAndViewport over the valid region (xMax, yMax), else the whole target: everything
        outside clipped, the viewport mapping [-1, 1] onto it with y down and z onto [0, 1] */
-    const GxmTarget* r = &p->gxm->targets[index];
     uint32_t region = valid_region, x1 = region ? vita_read32(p, region) : r->width - 1;
     uint32_t y1 = region ? vita_read32(p, region + 4) : r->height - 1;
     c->region_clip_mode = 0x80000000u; /* SCE_GXM_REGION_CLIP_OUTSIDE */

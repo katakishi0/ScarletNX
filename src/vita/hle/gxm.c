@@ -528,6 +528,17 @@ uint32_t vita_gxm_begin_scene(VitaProcess* p, VitaThread* t, uint32_t context, u
         if (p->gxm->shared_color) {
             c->color = (GxmColorSurface){0, r->width, r->height, r->width, p->gxm->shared_color, 0, 0, 0};
             c->has_color = true;
+            /* VitaXMB presents this shell-owned surface through SceSharedFb instead of
+               sceDisplaySetFrameBuf.  Expose the standalone replacement to the normal
+               vblank presenter, otherwise the renderer draws it but the window keeps
+               displaying the initial black frame. */
+            if (!p->display.base) {
+                p->display.base = p->gxm->shared_color;
+                p->display.pitch = r->width;
+                p->display.format = 0;
+                p->display.width = r->width;
+                p->display.height = r->height;
+            }
         }
     }
     c->has_depth = depth != 0;

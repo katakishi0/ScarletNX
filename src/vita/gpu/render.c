@@ -2717,9 +2717,23 @@ static void draw_shaders(struct VitaRender* r, VitaProcess* p, const GxmContext*
     *vs = shader_for(r, p, &vp->shader, vp->program, &vh);
     *fs = shader_for(r, p, &fp->shader, fp->program, &fh);
 }
+/* Recompiled titles can briefly submit a stale or null GXM handle while a
+   shader-patcher program is being replaced.  Do not turn that guest state
+   into an out-of-bounds access or a Vulkan submission. */
+static bool draw_programs_valid(const VitaGxm* g, const GxmContext* c) {
+    if (!g || !c || c->vertex_program < GXM_HANDLE_VERTEX || c->fragment_program < GXM_HANDLE_FRAGMENT)
+        return false;
+    uint32_t vd = c->vertex_program - GXM_HANDLE_VERTEX, fd = c->fragment_program - GXM_HANDLE_FRAGMENT;
+    if ((vd % GXM_PROGRAM_HANDLE) || (fd % GXM_PROGRAM_HANDLE)) return false;
+    uint32_t vi = vd / GXM_PROGRAM_HANDLE, fi = fd / GXM_PROGRAM_HANDLE;
+    return vi < GXM_PROGRAMS && fi < GXM_FRAGMENT_PROGRAMS && g->vertex[vi].references &&
+           g->fragment[fi].references && g->vertex[vi].program && g->fragment[fi].program;
+}
 uint64_t vita_render_pipeline_key(VitaProcess* p, GxmContext* c, uint32_t primitive) {
     struct VitaRender* r = render_of(p);
-    if (!r || !r->rendering || primitive >> 26 >= 6) return 0;
+    if (!r || !r->rendering || !draw_programs_valid(p ? p->gxm : NULL, c) || !r->color ||
+        r->color->vk_format == VK_FORMAT_UNDEFINED || primitive >> 26 >= 6)
+        return 0;
     GxmVertexProgram* vp = &p->gxm->vertex[(c->vertex_program - GXM_HANDLE_VERTEX) / GXM_PROGRAM_HANDLE];
     GxmFragmentProgram* fp = &p->gxm->fragment[(c->fragment_program - GXM_HANDLE_FRAGMENT) / GXM_PROGRAM_HANDLE];
     Shader *vs, *fs;
@@ -2733,7 +2747,9 @@ uint32_t vita_render_drawn_scale(VitaProcess* p) {
 }
 bool vita_render_pipeline_made(VitaProcess* p, GxmContext* c, uint32_t primitive) {
     struct VitaRender* r = render_of(p);
-    if (!r || !r->rendering || primitive >> 26 >= 6) return false;
+    if (!r || !r->rendering || !draw_programs_valid(p ? p->gxm : NULL, c) || !r->color ||
+        r->color->vk_format == VK_FORMAT_UNDEFINED || primitive >> 26 >= 6)
+        return false;
     GxmVertexProgram* vp = &p->gxm->vertex[(c->vertex_program - GXM_HANDLE_VERTEX) / GXM_PROGRAM_HANDLE];
     GxmFragmentProgram* fp = &p->gxm->fragment[(c->fragment_program - GXM_HANDLE_FRAGMENT) / GXM_PROGRAM_HANDLE];
     Shader *vs, *fs;
@@ -2746,6 +2762,8 @@ static const char* draw(VitaProcess* p, GxmContext* c, uint32_t primitive, uint3
                         uint32_t count, uint32_t instances) {
     struct VitaRender* r = render_of(p);
     if (!r || !r->rendering) return "no scene being drawn";
+    if (!draw_programs_valid(p ? p->gxm : NULL, c)) return "invalid or null GXM program";
+    if (!r->color || r->color->vk_format == VK_FORMAT_UNDEFINED) return "invalid color surface";
     VitaGxm* g = p->gxm;
     GxmVertexProgram* vp = &g->vertex[(c->vertex_program - GXM_HANDLE_VERTEX) / GXM_PROGRAM_HANDLE];
     GxmFragmentProgram* fp = &g->fragment[(c->fragment_program - GXM_HANDLE_FRAGMENT) / GXM_PROGRAM_HANDLE];

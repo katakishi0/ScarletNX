@@ -204,13 +204,14 @@ static void deploy_runtime(const char* folder, const char* runtime) {
     free(copy);
 }
 static int play(const char* folder, const char* ini, bool recompile, double seconds, const char* shot,
-                const char* runtime, const SnxCliRecompile* asked) {
+                const char* runtime, const SnxCliRecompile* asked, char** next_folder) {
     VitaImage image;
     VitaNative native = {0};
     VitaProcess* process = NULL;
     /* the update's eboot.bin when there is one */
     char error[512], eboot[SNX_PATH_SIZE], *module = vita_game_file(folder, VITA_MODULE_SUFFIX);
     int status = 1;
+    if (next_folder) *next_folder = NULL;
     bool made = !snx_path_format(eboot, sizeof eboot, "%s/patch/eboot.bin", folder);
     if (made && !snx_is_file(eboot)) made = !snx_path_format(eboot, sizeof eboot, "%s/app/eboot.bin", folder);
     if (!made || !module || !vita_image_load(eboot, &image, error, sizeof error)) {
@@ -337,6 +338,10 @@ static int play(const char* folder, const char* ini, bool recompile, double seco
         goto done;
     }
     status = vita_run(process, seconds);
+    if (next_folder && process->launch_folder) {
+        *next_folder = snx_strdup(process->launch_folder);
+        printf("vita: switching process to %s\n", process->launch_folder);
+    }
     if (vita_present_lost(error, sizeof error)) {
         snx_error_note(SNX_ERROR_GPU_LOST, "scarletnx-vita", "%s", error);
         if (!status) status = 1;
@@ -535,8 +540,19 @@ int snx_vita_main(int argc, char** argv) {
     if (g_settings.button_map[0]) vita_input_map(g_settings.button_map); /* the input's to read, as the 3DS's */
     free(name);
     snx_jit_settings("scarletnx-vita", g_settings.perf_map, g_settings.gdb_jit_symbols);
-    status = play(folder, ini, recompile, seconds, shot, runtime, &asked);
+    char* next_folder = NULL;
+    do {
+        status = play(folder, ini, recompile, seconds, shot, runtime, &asked, &next_folder);
+        if (!next_folder || status) break;
+        free(folder);
+        folder = next_folder;
+        next_folder = NULL;
+        free(ini);
+        ini = vita_game_file(folder, ".ini");
+        printf("vita: launched title folder %s\n", folder);
+    } while (folder);
     free(ini);
+    free(next_folder);
 done:
     free(folder);
     free(runtime);

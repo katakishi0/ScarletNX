@@ -65,7 +65,9 @@ family misc
 [0xc560e716] hook sceAppUtilSaveDataGetQuota(addr quota, addr used, u32 point) -> u32 = vita_misc_save_data_get_quota
 [0x9d8ac677] hook sceAppUtilSaveSafeMemory(addr buffer, u32 size, u64 offset) -> u32 = vita_misc_save_safe_memory
 [0x3424d772] hook sceAppUtilLoadSafeMemory(addr buffer, u32 size, u64 offset) -> u32 = vita_misc_load_safe_memory
-[0xe6774abc] hook sceAppMgrLoadExec() -> u32 = vita_misc_load_exec
+[0xe6774abc] hook sceAppMgrLoadExec(addr appPath, addr argv, addr optParam) -> u32 = vita_misc_load_exec
+[0x003c634f] hook sceAppMgrLaunchAppByUri(u32 flags, addr uri) -> u32 = vita_misc_launch_app_by_uri
+[0xc9c77e21] hook sceAppMgrLaunchAppByName(u32 flags, addr name, addr param) -> u32 = vita_misc_launch_app_by_name
 [0x5e86319a] hook _sceAppMgrGetAppState(addr state, u32 size) -> u32 = vita_misc_get_app_state
 [0x210c0046] hook __sceAppMgrGetAppState(addr state, u32 size) -> u32 = vita_misc_get_app_state
 [0x1055aba3] hook sceFontNewLib(u32 params, addr error) -> u32 = vita_misc_font_new_lib

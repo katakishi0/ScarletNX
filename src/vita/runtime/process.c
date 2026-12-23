@@ -324,7 +324,12 @@ VitaProcess* vita_process_new(const VitaImage* image, const char* folder, char* 
     p->image = *image;
     for (unsigned i = 0; i < image->module_count; ++i) p->module_started[i] = !image->modules[i].deferred;
     p->folder = snx_absolute(folder);
-    p->app = p->folder ? snx_path_join(p->folder, "app") : NULL;
+    /* A normal ScarletNX container has app/eboot.bin. A Vita-installed title selected
+       through ux0:app/<TITLE_ID> is already the app root, so accept that layout too. */
+    char direct_eboot[SNX_PATH_SIZE];
+    bool direct_app = p->folder && snx_path_format(direct_eboot, sizeof direct_eboot, "%s/eboot.bin", p->folder) == 0 &&
+                      snx_is_file(direct_eboot);
+    p->app = p->folder ? (direct_app ? snx_strdup(p->folder) : snx_path_join(p->folder, "app")) : NULL;
     p->ux0 = p->folder ? snx_path_join(p->folder, "ux0") : NULL;
     p->patch = p->folder ? snx_path_join(p->folder, "patch") : NULL;
     /* the memory blocks go past the image's segments, a module's .bss that passes 16 MB among them */
@@ -428,6 +433,22 @@ void vita_process_free(VitaProcess* p) {
     free(p->patch);
     free(p->ux0);
     free(p->savedata);
+    free(p->launch_folder);
     free(p->page_refs);
     free(p);
+}
+
+bool vita_process_request_launch(VitaProcess* p, const char* folder) {
+    if (!p || !folder || !*folder || !snx_is_dir(folder)) return false;
+    char eboot[SNX_PATH_SIZE], app_eboot[SNX_PATH_SIZE];
+    bool direct = !snx_path_format(eboot, sizeof eboot, "%s/eboot.bin", folder) && snx_is_file(eboot);
+    bool container = !snx_path_format(app_eboot, sizeof app_eboot, "%s/app/eboot.bin", folder) && snx_is_file(app_eboot);
+    if (!direct && !container) return false;
+    char* copy = snx_absolute(folder);
+    if (!copy) return false;
+    free(p->launch_folder);
+    p->launch_folder = copy;
+    p->exited = true;
+    p->exit_code = 0;
+    return true;
 }

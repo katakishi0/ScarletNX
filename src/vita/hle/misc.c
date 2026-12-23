@@ -455,11 +455,88 @@ uint32_t vita_misc_get_app_state(VitaProcess* p, VitaThread* t, uint32_t state, 
     memset(vita_ptr(p, state), 0, size < APP_STATE_SIZE ? size : APP_STATE_SIZE);
     return 0;
 }
-/* sceAppMgrLoadExec: another program in the game's place, which the runtime can't start: the game ends */
-uint32_t vita_misc_load_exec(VitaProcess* p, VitaThread* t) {
+static bool appmgr_title_id(const char* title) {
+    if (!title || strlen(title) != 9) return false;
+    for (unsigned i = 0; i < 9; ++i)
+        if (!((title[i] >= 'A' && title[i] <= 'Z') || (title[i] >= '0' && title[i] <= '9') || title[i] == '_')) return false;
+    return true;
+}
+static char* appmgr_title_folder(VitaProcess* p, const char* title) {
+    char* parent = snx_dirname(p->folder);
+    char* sibling = parent ? snx_format("%s/%s", parent, title) : NULL;
+    char* installed = snx_format("%s/app/%s", p->ux0, title);
+    char* result = NULL;
+    char container_eboot[SNX_PATH_SIZE];
+    bool has_container = sibling && snx_is_dir(sibling) &&
+                         !snx_path_format(container_eboot, sizeof container_eboot, "%s/app/eboot.bin", sibling) &&
+                         snx_is_file(container_eboot);
+    char* module = has_container ? vita_game_file(sibling, VITA_MODULE_SUFFIX) : NULL;
+    if (has_container && module && snx_is_file(module)) {
+        result = sibling;
+        sibling = NULL;
+    } else if (installed && snx_is_dir(installed)) {
+        result = installed;
+        installed = NULL;
+    }
+    free(module);
+    free(parent);
+    free(sibling);
+    free(installed);
+    return result;
+}
+static uint32_t appmgr_launch_title(VitaProcess* p, const char* title, bool livearea) {
+    if (!appmgr_title_id(title)) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    char* folder = appmgr_title_folder(p, title);
+    bool ready = folder && vita_process_request_launch(p, folder);
+    if (ready)
+        printf("vita: launch request title=%s mode=%s folder=%s\n", title, livearea ? "livearea" : "direct", folder);
+    else
+        fprintf(stderr, "vita: launch request title=%s rejected: no validated ux0/app/%s/eboot.bin\n", title, title);
+    free(folder);
+    return ready ? 0 : SCE_ERROR_ERRNO_ENOENT;
+}
+/* sceAppMgrLoadExec(const char*, char* const[], const SceAppMgrExecOptParam*):
+   only the documented ux0:app/<TITLE_ID>/eboot.bin form can cross the host boundary. */
+uint32_t vita_misc_load_exec(VitaProcess* p, VitaThread* t, uint32_t app_path, uint32_t argv, uint32_t opt_param) {
+    (void)t, (void)argv, (void)opt_param;
+    char path[SNX_PATH_SIZE];
+    if (!vita_string(p, app_path, path, sizeof path)) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    const char prefix[] = "ux0:app/";
+    size_t n = sizeof prefix - 1, path_len = strlen(path);
+    if (path_len < n + 10 || strncmp(path, prefix, n) || strncmp(path + path_len - 10, "/eboot.bin", 10)) {
+        fprintf(stderr, "vita: sceAppMgrLoadExec unsupported path=%s\n", path);
+        return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    }
+    char title[16];
+    size_t title_len = strlen(path) - n - 10;
+    if (title_len >= sizeof title) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    memcpy(title, path + n, title_len);
+    title[title_len] = 0;
+    return appmgr_launch_title(p, title, false);
+}
+/* URI launch is also the shell's LiveArea entry point. ScarletNX has no full shell UI yet;
+   a non-direct flag is logged as LiveArea mode and proceeds to the installed title. */
+uint32_t vita_misc_launch_app_by_uri(VitaProcess* p, VitaThread* t, uint32_t flags, uint32_t uri_addr) {
     (void)t;
-    p->exited = true;
-    return 0;
+    char uri[SNX_PATH_SIZE];
+    if (!vita_string(p, uri_addr, uri, sizeof uri)) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    const char* id = strstr(uri, "titleid=");
+    if (!id) id = strstr(uri, "title_id=");
+    if (!id) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    id = strchr(id, '=') + 1;
+    char title[16];
+    size_t n = strcspn(id, "&#/\\?");
+    if (n >= sizeof title) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    memcpy(title, id, n);
+    title[n] = 0;
+    return appmgr_launch_title(p, title, !(flags & 0x20000u));
+}
+uint32_t vita_misc_launch_app_by_name(VitaProcess* p, VitaThread* t, uint32_t flags, uint32_t name_addr,
+                                      uint32_t param_addr) {
+    (void)t, (void)param_addr;
+    char title[16];
+    if (!vita_string(p, name_addr, title, sizeof title)) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    return appmgr_launch_title(p, title, !(flags & 0x20000u));
 }
 /* ScePgf: the console's system fonts, which the runtime doesn't have: sceFontNewLib answers no library and its error */
 uint32_t vita_misc_font_new_lib(VitaProcess* p, VitaThread* t, uint32_t params, uint32_t error) {

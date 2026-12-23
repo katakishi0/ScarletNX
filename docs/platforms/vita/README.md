@@ -38,10 +38,16 @@ shows over the game's and whose eboot.bin is the one compiled. A retail eboot is
 without relocations, so discovery starts at every word of the image and every MOVW and MOVT pair that makes a Thumb
 function's address. The libraries the game brings in `sce_module/` (libc, libfios2, libsmart, libult) are loaded
 beside the eboot, from `0x71000000` up, and their `module_start` functions run in turn before the game's. Their
-imports of the system's functions are the runtime's, by NID. Variables a module imports (SceLibc's `_Ctype` and
-`_Stdout`, the C++ exceptions' vtables) get slots in the runtime's page, numbered after those of the modules loaded
+imports of the system's functions are the runtime's, by NID. Variables a module imports (SceLibc's `_Ctype` and `_Stdout`, the C++ exceptions' vtables) get slots in the runtime's page, numbered after those of the modules loaded
 before it, which the loader relocates the code to. A slot is filled from a loaded module's export of the variable
 when there is one, and by the runtime when there is none.
+
+When a title calls `sceAppMgrLaunchAppByName`, `sceAppMgrLaunchAppByUri` or the public three-argument
+`sceAppMgrLoadExec`, the host validates the requested title ID and looks first for a sibling recompiled container and then
+for `ux0/app/<title ID>`. A validated `eboot.bin` ends the current process and starts the next one in the same ScarletNX
+run. URI launches without the direct-launch flag are recorded as `mode=livearea`; this is the supported hand-off path,
+not a claim that the complete Vita shell/VSH interface is emulated. A missing `eboot.bin` or native recompiled module is
+reported in the log and is not allowed to become an arbitrary host-path launch.
 
 The first homebrew it targets is the Lua Vita Tester (lpp-vita with vita2d). It draws its screen, reads the buttons
 and plays its sound test.

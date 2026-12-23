@@ -257,6 +257,8 @@ typedef struct VitaProcess {
     struct VitaNgs* ngs;
     bool exited;
     int32_t exit_code;
+    /* AppMgr launch requested by the guest; copied before the current process is destroyed. */
+    char* launch_folder;
     /* the run-time compiler: blocks the module lacks (vita/runtime/jit.c), NULL without one */
     struct VitaJit* jit;
     uint64_t hle_calls;
@@ -287,6 +289,9 @@ typedef struct VitaProcess {
    folder is the game's (app0: is folder/app, ux0: folder/ux0). NULL with error filled */
 VitaProcess* vita_process_new(const VitaImage* image, const char* folder, char* error, size_t error_size);
 void vita_process_free(VitaProcess* p);
+
+/* Request a host-side transition to an already installed/recompiled Vita title. */
+bool vita_process_request_launch(VitaProcess* p, const char* folder);
 
 /* guest memory: host pointers (the caller keeps within what the guest has mapped), and accessible ranges */
 static inline void* vita_ptr(VitaProcess* p, uint32_t address) { return p->mem + address; }

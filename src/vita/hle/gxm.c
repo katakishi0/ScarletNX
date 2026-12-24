@@ -941,6 +941,9 @@ static GxmTexture texture_read(VitaProcess* p, uint32_t address) {
 static void texture_write(VitaProcess* p, uint32_t address, const GxmTexture* texture) {
     for (unsigned i = 0; i < 4; ++i) vita_write32(p, address + i * 4, texture->w[i]);
 }
+static bool texture_address_valid(VitaProcess* p, uint32_t address) {
+    return address && vita_mapped(p, address, sizeof(GxmTexture));
+}
 /* init_texture_base: clamped, point sampled, the size in the type's form, the data's address in word 2 */
 static uint32_t texture_init(VitaProcess* p, uint32_t address, uint32_t data, uint32_t format, uint32_t width,
                              uint32_t height, uint32_t levels, uint32_t type) {
@@ -1132,21 +1135,25 @@ uint32_t vita_gxm_texture_set_height(VitaProcess* p, VitaThread* t, uint32_t add
 }
 uint32_t vita_gxm_texture_get_data(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_data(&x);
 }
 uint32_t vita_gxm_texture_get_format(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_format(&x);
 }
 uint32_t vita_gxm_texture_get_width(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_width(&x);
 }
 uint32_t vita_gxm_texture_get_height(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_height(&x);
 }
@@ -1168,11 +1175,13 @@ uint32_t vita_gxm_texture_set_mag_filter(VitaProcess* p, VitaThread* t, uint32_t
 }
 uint32_t vita_gxm_texture_get_min_filter(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_type(&x) == GXM_TEXTURE_LINEAR_STRIDED ? gxm_texture_mag_filter(&x) : gxm_texture_min_filter(&x);
 }
 uint32_t vita_gxm_texture_get_mag_filter(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_mag_filter(&x);
 }
@@ -1188,6 +1197,7 @@ uint32_t vita_gxm_texture_set_palette(VitaProcess* p, VitaThread* t, uint32_t ad
 /* the palette of a paletted format (P4 or P8, base formats 0x94 and 0x95 >> 24 here: 0x14, 0x15) */
 uint32_t vita_gxm_texture_get_palette(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     uint32_t base = gxm_texture_format(&x) & 0x9f000000u;
     return base == 0x94000000u || base == 0x95000000u ? gxm_texture_palette(&x) : 0;
@@ -1373,15 +1383,18 @@ uint32_t vita_gxm_color_surface_get_stride(VitaProcess* p, VitaThread* t, uint32
 /* ---- textures ---- */
 uint32_t vita_gxm_texture_get_type(VitaProcess* p, VitaThread* t, uint32_t i) {
     (void)t;
+    if (!texture_address_valid(p, i)) return SCE_GXM_ERROR_INVALID_POINTER;
     return vita_read32(p, i + 4) & 0xe0000000u;
 }
 uint32_t vita_gxm_texture_get_mipmap_count(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_mip_count(&x);
 }
 uint32_t vita_gxm_texture_get_stride(VitaProcess* p, VitaThread* t, uint32_t address) {
     (void)t;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     return gxm_texture_type(&x) == GXM_TEXTURE_LINEAR_STRIDED ? gxm_texture_stride(&x) : 0;
 }

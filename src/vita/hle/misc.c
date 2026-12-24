@@ -538,6 +538,15 @@ uint32_t vita_misc_launch_app_by_name(VitaProcess* p, VitaThread* t, uint32_t fl
     if (!vita_string(p, name_addr, title, sizeof title)) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
     return appmgr_launch_title(p, title, !(flags & 0x20000u));
 }
+/* Name2 carries the same title/parameter pair with an options block. The public SDK documents
+   the options as optional launch metadata; the host transition does not need to dereference it. */
+uint32_t vita_misc_launch_app_by_name2(VitaProcess* p, VitaThread* t, uint32_t name_addr, uint32_t param_addr,
+                                       uint32_t opt_param_addr) {
+    (void)t, (void)param_addr, (void)opt_param_addr;
+    char title[16];
+    if (!vita_string(p, name_addr, title, sizeof title)) return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+    return appmgr_launch_title(p, title, false);
+}
 /* ScePgf: the console's system fonts, which the runtime doesn't have: sceFontNewLib answers no library and its error */
 uint32_t vita_misc_font_new_lib(VitaProcess* p, VitaThread* t, uint32_t params, uint32_t error) {
     (void)t, (void)params;

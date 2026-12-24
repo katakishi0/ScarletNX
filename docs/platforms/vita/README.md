@@ -42,7 +42,8 @@ imports of the system's functions are the runtime's, by NID. Variables a module 
 before it, which the loader relocates the code to. A slot is filled from a loaded module's export of the variable
 when there is one, and by the runtime when there is none.
 
-When a title calls `sceAppMgrLaunchAppByName`, `sceAppMgrLaunchAppByUri` or the public three-argument
+When a title calls `sceAppMgrLaunchAppByName`, `sceAppMgrLaunchAppByName2`, either confirmed `ForShell` name variant,
+`sceAppMgrLaunchAppByUri` or the public three-argument
 `sceAppMgrLoadExec`, the host validates the requested title ID and looks first for a sibling recompiled container and then
 for `ux0/app/<title ID>`. A validated `eboot.bin` ends the current process and starts the next one in the same ScarletNX
 run. URI launches without the direct-launch flag are recorded as `mode=livearea`; this is the supported hand-off path,

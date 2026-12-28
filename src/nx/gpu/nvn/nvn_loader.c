@@ -50,14 +50,22 @@ static u32 nvn_read_name(u64 ptr, char name[128]) {
     for (i = 0; i < 127 && ptr + i >= ptr; i++) {
         u64 at = ptr + i;
         if (at >= readable_end) {
-            if (!readable(at)) break;
+            if (!readable(at)) {
+                name[0] = 0;
+                return ~0u;
+            }
             readable_end = (at | 0xFFF) + 1;
         }
         name[i] = *(const char*)GP(at);
         if (!name[i]) return (u32)i;
     }
     name[i] = 0;
-    return 0;
+    return ~0u;
+}
+
+static void nvn_bad_name(const char* resolver, u64 ptr) {
+    WARN("nvn: %s received an unreadable or unterminated function name at %llx; the lookup was ignored\n", resolver,
+         (unsigned long long)ptr);
 }
 
 static void getproc(CPU* c, u64 entry);
@@ -240,7 +248,10 @@ static void getproc(CPU* c, u64 entry) {
     g_nvn.loader.getproc_original(c, entry);
     if (g_nvn.loader.flag && gr32(g_nvn.loader.flag))
         fatal("nvn: the driver's lookup of %s set nvnPrivate0, which turns on the game's inlined command writes", name);
-    if (len && c->x[0]) take(c->x[0], name, len);
+    if (len == ~0u)
+        nvn_bad_name("nvnDeviceGetProcAddress", c->x[1]);
+    else if (len && c->x[0])
+        take(c->x[0], name, len);
 }
 
 u64 nvn_loader_run_driver(CPU* c, GuestFn fn, u64 at, u64 a0, u64 a1, u64 a2) {
@@ -323,11 +334,16 @@ static void wrap_getproc(u64 addr) {
 }
 static void bootstrap(CPU* c, u64 entry) {
     char name[128];
-    u32 len = nvn_read_name(c->x[0], name); /* nvnBootstrapLoader(name) */
+    u64 name_ptr = c->x[0];
+    u32 len = nvn_read_name(name_ptr, name); /* nvnBootstrapLoader(name) */
     pm_lock(&g_nvn.loader.lock);
     if (!g_nvn.loader.decided) version_find(c, entry);
     pm_unlock(&g_nvn.loader.lock);
     g_nvn.loader.bootstrap_original(c, entry);
+    if (len == ~0u) {
+        nvn_bad_name("nvnBootstrapLoader", name_ptr);
+        return;
+    }
     if (!len || !c->x[0]) return;
     if (strcmp(name, "nvnDeviceGetProcAddress")) {
         take(c->x[0], name, len);
@@ -376,7 +392,10 @@ static void getproc32(SnxArmCPU* a) {
     arm_run(a, g_nvn.loader.getproc_original32, a->r[14]);
     if (g_nvn.loader.flag && gr32(g_nvn.loader.flag))
         fatal("nvn: the driver's lookup of %s set nvnPrivate0, which turns on the game's inlined command writes", name);
-    if (len && a->r[0]) take(a->r[0], name, len);
+    if (len == ~0u)
+        nvn_bad_name("nvnDeviceGetProcAddress (AArch32)", a->r[1]);
+    else if (len && a->r[0])
+        take(a->r[0], name, len);
 }
 
 /* wrap_getproc for a 32-bit game: found is the A32 address, bit 0 set for Thumb */
@@ -395,7 +414,7 @@ static void wrap_getproc32(u32 found) {
 }
 static void bootstrap32(SnxArmCPU* a) {
     char name[128];
-    u32 len = nvn_read_name(a->r[0], name), found; /* nvnBootstrapLoader(name) */
+    u32 name_ptr = a->r[0], len = nvn_read_name(name_ptr, name), found; /* nvnBootstrapLoader(name) */
     pm_lock(&g_nvn.loader.lock);
     if (!g_nvn.loader.decided) {
         u64 f = driver_lookup32(a, get_integer, sizeof get_integer - 1);
@@ -405,6 +424,10 @@ static void bootstrap32(SnxArmCPU* a) {
     pm_unlock(&g_nvn.loader.lock);
     arm_run(a, g_nvn.loader.bootstrap_original32, a->r[14]);
     found = a->r[0];
+    if (len == ~0u) {
+        nvn_bad_name("nvnBootstrapLoader (AArch32)", name_ptr);
+        return;
+    }
     if (!len || !found) return;
     if (strcmp(name, "nvnDeviceGetProcAddress")) {
         take(found, name, len);

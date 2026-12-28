@@ -162,6 +162,28 @@ void options_fps_set(const IniOpt* o, const char* v) {
         fps = d < 10 ? 10 : d > 1000 ? 1000 : (int)d;
     atomic_store_explicit(&g_opt_fps, fps, memory_order_relaxed);
 }
+
+/* A conservative Switch preset for small integrated GPUs.  ini_given() is intentional: the preset supplies defaults,
+   while a command-line, launcher, game or file choice remains authoritative. */
+void options_low_end_profile_set(const IniOpt* o, const char* v) {
+    char* end;
+    long enabled;
+    (void)o;
+    enabled = strtol(v, &end, 10);
+    if (end == v || enabled == 0) return;
+
+    if (!ini_given("resolution")) g_settings.resolution_scale = 0.5f;
+    if (!ini_given("internal_resolution")) g_settings.internal_resolution = 4;
+    if (!ini_given("render_upscaler")) g_settings.render_upscaler = 2; /* FSR 1 */
+    if (!ini_given("shadows")) g_settings.shadows = 0;
+    if (!ini_given("anisotropy")) g_settings.anisotropic_filtering = 2; /* 2x */
+    if (!ini_given("fps_limit")) options_fps_set(NULL, "30");
+    if (!ini_given("aot_threads")) g_settings.aot_threads = 2;
+    if (!ini_given("aot_threads_most")) g_settings.aot_threads_most = 2;
+    if (!ini_given("unit_instructions")) g_settings.unit_size = 45000;
+    if (!ini_given("unit_cache_ceil_mb")) g_settings.unit_cache_ceiling = 256;
+    LOG("low-end profile: Switch graphics and recompiler defaults lowered; explicit settings preserved\n");
+}
 void fps_limit_text(int fps, char* out, size_t n) {
     if (fps == SNX_FPS_GAME)
         snprintf(out, n, "game");

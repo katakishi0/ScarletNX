@@ -149,6 +149,8 @@ static inline int snx_tv_mode(void) {
 }
 /* docked's set function: 0 Off, 1 On, 2 Auto, which picks the mode in effect now */
 void options_tv_mode_set(const IniOpt* o, const char* v);
+/* low_end_profile's optional Switch preset: only values still at their defaults are lowered, so an explicit setting wins */
+void options_low_end_profile_set(const IniOpt* o, const char* v);
 /* starts the host's power watcher and logs the mode Auto picks, once the window backend is up */
 void options_tv_mode_start(void);
 /* the frontend's tick: a step's new mode told to the services; Auto's watcher's change, its events and its log line */

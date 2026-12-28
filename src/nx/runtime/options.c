@@ -164,13 +164,10 @@ void options_fps_set(const IniOpt* o, const char* v) {
 }
 
 /* A conservative Switch preset for small integrated GPUs.  ini_given() is intentional: the preset supplies defaults,
-   while a command-line, launcher, game or file choice remains authoritative. */
-void options_low_end_profile_set(const IniOpt* o, const char* v) {
-    char* end;
-    long enabled;
-    (void)o;
-    enabled = strtol(v, &end, 10);
-    if (end == v || enabled == 0) return;
+   while a command-line, launcher, game or file choice remains authoritative.  It runs after apply_all so this helper
+   does not become a link dependency of the generated settings library. */
+static void apply_low_end_profile(void) {
+    if (!g_settings.low_end_hardware_profile) return;
 
     if (!ini_given("resolution")) g_settings.resolution_scale = 0.5f;
     if (!ini_given("internal_resolution")) g_settings.internal_resolution = 4;
@@ -1663,6 +1660,7 @@ void ini_open(const char* path) {
         apply_all();
         picks_said();
         options_old_environment_say();
+        apply_low_end_profile();
         debug_shown(0);
         options_settings(g_said, sizeof g_said);
         old_counted();
@@ -1686,6 +1684,7 @@ void ini_open(const char* path) {
     n = pending_take(taken);
     say_deprecated();
     apply_all();
+    apply_low_end_profile();
     picks_said();
     options_old_environment_say();
     debug_shown(0);

@@ -382,7 +382,6 @@ setting Low-end hardware profile
     int 0 1
     default 0
     startup
-    set options_low_end_profile_set
     words Off|On
     help 1 = applies a conservative Switch preset for low-memory, integrated GPUs: half resolution, Performance internal
     help resolution, FSR 1, shadows off, 2x anisotropy, 30 FPS, two AOT threads, 45000-instruction units and a 256 MB

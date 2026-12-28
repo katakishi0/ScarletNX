@@ -90,6 +90,7 @@ const SnxConsoleSetting g_console_settings[] = {
     {"dlss_runtime", OTHERS(NA(SWITCH_GPU))},
     {"dlss_preset", OTHERS(NA(SWITCH_GPU))},
     {"shadows", OTHERS(NA(SWITCH_GPU))},
+    {"low_end_profile", OTHERS(NA(SWITCH_GPU))},
     {.key = "vsync"},
     {.key = "frame_pacing"},
     {"anisotropy", {[G] = NA(CPU_SCREEN), [D] = NA(NEAREST)}},

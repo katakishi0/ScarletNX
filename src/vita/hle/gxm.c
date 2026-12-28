@@ -947,7 +947,7 @@ static bool texture_address_valid(VitaProcess* p, uint32_t address) {
 /* init_texture_base: clamped, point sampled, the size in the type's form, the data's address in word 2 */
 static uint32_t texture_init(VitaProcess* p, uint32_t address, uint32_t data, uint32_t format, uint32_t width,
                              uint32_t height, uint32_t levels, uint32_t type) {
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     if (width > 4096 || height > 4096 || levels > 13 || !width || !height) return SCE_GXM_ERROR_INVALID_VALUE;
     GxmTexture x = {{0}};
     gxm_set_bits(&x.w[0], 17, 4, (levels ? levels - 1 : 0) > 15 ? 15 : (levels ? levels - 1 : 0));
@@ -994,7 +994,7 @@ uint32_t vita_gxm_texture_init_tiled(VitaProcess* p, VitaThread* t, uint32_t add
 uint32_t vita_gxm_texture_init_cube(VitaProcess* p, VitaThread* t, uint32_t address, uint32_t data, uint32_t format,
                                     uint32_t width, uint32_t height, uint32_t levels) {
     (void)t;
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     if (!width || !height || (width & (width - 1)) || (height & (height - 1)))
         return SCE_GXM_ERROR_INVALID_ALIGNMENT;
     return texture_init(p, address, data, format, width, height, levels,
@@ -1024,7 +1024,7 @@ uint32_t vita_gxm_texture_init_linear_strided(VitaProcess* p, VitaThread* t, uin
    bit is its stride's */
 uint32_t vita_gxm_texture_set_mip_filter(VitaProcess* p, VitaThread* t, uint32_t address, uint32_t x200) {
     (void)t;
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     if (gxm_texture_type(&x) == GXM_TEXTURE_LINEAR_STRIDED) return SCE_GXM_ERROR_UNSUPPORTED;
     gxm_set_bits(&x.w[0], 9, 1, x200 != 0);
@@ -1101,7 +1101,7 @@ uint32_t vita_gxm_transfer_copy(VitaProcess* p, VitaThread* t, uint32_t width, u
 /* sceGxmTextureSetLodBias(texture, bias 0 to 63): a strided texture's bits are its stride's */
 uint32_t vita_gxm_texture_set_lod_bias(VitaProcess* p, VitaThread* t, uint32_t address, uint32_t to) {
     (void)t;
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     if (to > 63) return SCE_GXM_ERROR_INVALID_VALUE;
     GxmTexture x = texture_read(p, address);
     if (gxm_texture_type(&x) == GXM_TEXTURE_LINEAR_STRIDED) return SCE_GXM_ERROR_UNSUPPORTED;
@@ -1112,7 +1112,7 @@ uint32_t vita_gxm_texture_set_lod_bias(VitaProcess* p, VitaThread* t, uint32_t a
 /* sceGxmTextureSetWidth and SetHeight(texture, size): a swizzled or cube texture's a power of two, in its log2 */
 static uint32_t texture_set_size(VitaProcess* p, uint32_t address, uint32_t size, unsigned linear_at,
                                  unsigned pow2_at) {
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     if (!size || size > 4096) return SCE_GXM_ERROR_INVALID_VALUE;
     GxmTexture x = texture_read(p, address);
     if (gxm_texture_pow2(&x)) {
@@ -1158,7 +1158,7 @@ uint32_t vita_gxm_texture_get_height(VitaProcess* p, VitaThread* t, uint32_t add
     return gxm_texture_height(&x);
 }
 static uint32_t texture_set_filter(VitaProcess* p, uint32_t address, uint32_t filter, unsigned at) {
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     if (at == 10 && gxm_texture_type(&x) == GXM_TEXTURE_LINEAR_STRIDED) return SCE_GXM_ERROR_UNSUPPORTED;
     gxm_set_bits(&x.w[0], at, 2, filter);
@@ -1187,7 +1187,7 @@ uint32_t vita_gxm_texture_get_mag_filter(VitaProcess* p, VitaThread* t, uint32_t
 }
 uint32_t vita_gxm_texture_set_palette(VitaProcess* p, VitaThread* t, uint32_t address, uint32_t palette) {
     (void)t;
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     if (palette & 0x3f) return SCE_GXM_ERROR_INVALID_ALIGNMENT;
     GxmTexture x = texture_read(p, address);
     gxm_set_bits(&x.w[3], 0, 26, palette >> 6);
@@ -1204,14 +1204,14 @@ uint32_t vita_gxm_texture_get_palette(VitaProcess* p, VitaThread* t, uint32_t ad
 }
 uint32_t vita_gxm_texture_set_data(VitaProcess* p, VitaThread* t, uint32_t address, uint32_t data) {
     (void)t;
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     x.w[2] = (x.w[2] & 3u) | (data & ~3u);
     texture_write(p, address, &x);
     return 0;
 }
 static uint32_t texture_set_addr_mode(VitaProcess* p, uint32_t address, uint32_t mode, unsigned at) {
-    if (!address) return SCE_GXM_ERROR_INVALID_POINTER;
+    if (!texture_address_valid(p, address)) return SCE_GXM_ERROR_INVALID_POINTER;
     GxmTexture x = texture_read(p, address);
     gxm_set_bits(&x.w[0], at, 3, mode);
     texture_write(p, address, &x);
@@ -1373,10 +1373,12 @@ uint32_t vita_gxm_color_surface_init_disabled(VitaProcess* p, VitaThread* t, uin
 }
 uint32_t vita_gxm_color_surface_get_data(VitaProcess* p, VitaThread* t, uint32_t i) {
     (void)t;
+    if (!i || !vita_mapped(p, i, 48)) return SCE_GXM_ERROR_INVALID_POINTER;
     return vita_read32(p, i + 16);
 }
 uint32_t vita_gxm_color_surface_get_stride(VitaProcess* p, VitaThread* t, uint32_t i) {
     (void)t;
+    if (!i || !vita_mapped(p, i, 48)) return SCE_GXM_ERROR_INVALID_POINTER;
     return vita_read32(p, i + 12);
 }
 
